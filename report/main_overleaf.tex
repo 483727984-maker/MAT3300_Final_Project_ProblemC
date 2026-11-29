@@ -275,8 +275,9 @@ $0.0004$ when the control count is tripled. Second, the two
 \emph{specification} alternatives---PCA-scored distances for Model~II and
 a Foote-style novelty window for Model~V---reproduce every qualitative
 conclusion. Third, the checks that \emph{could} have broken a result did
-not: shuffling genre labels destroys the cross-genre pattern ($z=-10$ to
-$-91$), the Mantel association survives $5{,}000$ permutations, and
+not: shuffling genre labels destroys the cross-genre pattern ($z$ between
+$-10$ and $-21$ at mid-century, below $-45$ from the 1980s onward), the
+Mantel association survives $5{,}000$ permutations, and
 excluding the $733$ time-reversed edges moves no reported number by more
 than $0.023$.
 
@@ -291,7 +292,8 @@ Model & Check & Key outcome \\
 I (\cref{sec:model-influence})
   & Katz attenuation scan; reversed-edge removal
   & Spearman ${\ge}\,0.975$ over $\alpha\in[0.02,0.25]$; 733 reversed
-    edges (1.7\%) do not move per-artist scores (sec.~5.7) \\
+    edges (1.7\%) do not move per-artist scores
+    (\cref{subsec:q1-robustness}) \\
 \addlinespace
 II (\cref{sec:model-similarity})
   & PCA re-specification (80\% variance, $r=6$)
@@ -300,8 +302,8 @@ II (\cref{sec:model-similarity})
 \addlinespace
 III (\cref{sec:model-genre})
   & Genre-label permutation; Mantel test; reversed edges
-  & Homophily $z=-10$ to $-91$; distance--flow $r=-0.41$, $p=0.0008$;
-    decade shares shift ${\le}\,0.023$ \\
+  & Homophily $z\le-10$ (below $-45$ after the 1980s); distance--flow
+    $r=-0.41$, $p=0.0008$; decade shares shift ${\le}\,0.023$ \\
 \addlinespace
 IV (\cref{sec:model-q4})
   & Wilcoxon + bootstrap CI; control count $K$
@@ -401,9 +403,10 @@ collaborator credits would separate personal mentorship from stylistic
 lineage.
 
 \noindent\textbf{Recommendations for further study.}
-(1)~Extend the decade-indexed flow and contagion measures to the
-post-1995 internet era, where recommendation algorithms rather than
-personal networks may drive homogenization.
+(1)~Test the algorithmic-recommendation hypothesis of Task~7 directly:
+our era comparison shows followers digging deeper into fewer traditions,
+but platform data (playlists, recommendation exposure) would be needed to
+attribute that pattern to recommender systems rather than to taste.
 (2)~Model reported edges jointly with the similarity space---for example,
 citation as a function of sonic distance---to disentangle status-driven
 from sound-driven citation.

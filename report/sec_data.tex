@@ -7,9 +7,10 @@ edges, with both artists' \texttt{main\_genre} and \texttt{active\_start}
 decade) is the primary input to Model~I and also serves as the genre
 dictionary for Model~II, and \texttt{data\_by\_artist.csv} ($5{,}810$
 artists) provides artist-level mean Spotify features for Model~II; the
-song-level \texttt{full\_music\_data.csv} and yearly
-\texttt{data\_by\_year.csv} are reserved for finer temporal analyses and
-are not used in the models below. This section documents the two cleaning
+song-level \texttt{full\_music\_data.csv} (the jazz song timeline of
+Task~6) and yearly \texttt{data\_by\_year.csv} (the industry-level
+feature state of Model~V) are reserved for the temporal analyses of
+Model~V. This section documents the two cleaning
 pipelines and a data-quality audit whose findings shape every later model.
 
 \subsection{Cleaning Pipelines for the Influence and Feature Data}\label{subsec:data-cleaning}
@@ -35,8 +36,8 @@ liveness, speechiness, duration\_ms, popularity), and apply column-wise
 $z$-score standardization before computing Euclidean distances (see
 Model~II). Since \emph{popularity} is not comparable across eras---it
 rises almost monotonically from 1921 to 2020 in
-\texttt{data\_by\_year}---a within-year normalization variant is
-examined as a robustness check in Model~II.
+\texttt{data\_by\_year}---its per-feature results are read with caution
+and it is excluded from Model~IV's contagion ranking.
 
 After cleaning we retain $n=5{,}599$ artists with both features and a genre
 label, covering 19 genres (Pop/Rock is the largest class). This similarity
