@@ -1,0 +1,83 @@
+% ============================================================================
+% Paste-ready Task 7 subsection for the MAT3300 report (internet era).
+% Generated numbers: C/q7_internet_era.py -> C/q7_outputs/q7_results.json
+% Requirements: booktabs, amsmath (already in the preamble). No new figures.
+% Labels: subsec:q7-internet, tab:q7-eras.
+% ============================================================================
+\subsection{Task 7: The Internet Era}\label{subsec:q7-internet}
+
+The final task asks whether the availability of the internet
+(${\approx}\,1995$ onward) changed how artists influence one another. We
+answer it by splitting the decade clock shared by Models~III--IV into three
+eras indexed by the follower's active-start decade: \emph{pre} (1930s--1980s
+cohorts, $25{,}576$ edges), \emph{transition} (1990s cohort, $10{,}911$), and
+\emph{post} (2000s--2010s cohorts, $6{,}283$). Every quantity in
+\cref{tab:q7-eras} reuses a convention already defined: the cross-genre
+shares $c(t)$ and $c_K(t)$ as in \cref{subsec:q3-inf-time}, the
+matched-control excess $\bar s^{*}$ as in \cref{sec:model-q4}, and the
+influencer lead as the follower-minus-influencer start difference of
+Model~I. No new model is introduced; Task~7 is a re-slicing of the same
+measures, which is exactly what makes the before/after comparison
+interpretable.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The internet era in six measures (follower-start-decade eras).
+Excess $\bar s^{*}$ carries a bootstrap $95\%$ CI ($2{,}000$ resamples);
+lead is the influencer-minus-follower start difference in real decades;
+diversity is the mean number of distinct influencer genres per follower.}
+\label{tab:q7-eras}
+\begin{tabular}{lccc}
+\toprule
+ & Pre (1930s--80s) & Transition (1990s) & Post (2000s--10s) \\
+\midrule
+Edges (share)            & $25{,}576$ ($60\%$) & $10{,}911$ ($26\%$) & $6{,}283$ ($15\%$) \\
+Same-genre share         & $0.731$ & $0.820$ & $0.812$ \\
+Cross-genre $c$          & $0.269$ & $0.180$ & $0.188$ \\
+Katz-weighted $c_K$      & $0.426$ & $0.171$ & $0.184$ \\
+Influencer lead (dec)    & $1.12$  & $1.84$  & $2.53$ \\
+Genre diversity          & $1.93$  & $1.70$  & $1.61$ \\
+Excess $\bar s^{*}$      & $0.0351$\,[$0.0342,0.0359$] & $0.0382$\,[$0.0370,0.0395$] & $0.0319$\,[$0.0304,0.0335$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three answers emerge. \emph{(i)~The internet did not dissolve genre
+boundaries---it deepened them.} The cross-genre share of reported influence
+falls from $0.269$ in the pre-era cohorts to $0.180$ (1990s) and $0.188$
+(post), a drop that is overwhelmingly significant
+($\chi^2=175.1$, $p<10^{-39}$ for pre vs.\ post); the Katz-weighted share
+falls further ($0.426\to0.184$), so what cross-genre influence remains is
+carried by progressively less central followers. Consistent with
+\cref{subsec:q3-inf-time}, the mid-century cross-genre peak was the
+exception, not the baseline; the internet era completes the slide toward
+silos rather than reversing it.
+
+\emph{(ii)~Influence reaches further back in time, but from fewer sources.}
+The mean influencer lead widens from $1.12$ decades (pre) to $2.53$
+decades (post): a follower starting in the 2000s cites artists active
+${\sim}25$ years earlier on average, versus ${\sim}11$ years before the
+internet---digital catalogues made the entire recorded past available as
+reference material. Yet the mean number of distinct influencer genres per
+follower \emph{falls} from $1.93$ to $1.61$. Broader temporal reach,
+narrower stylistic sourcing: listeners mine deeper into fewer traditions,
+a pattern consistent with algorithmic recommendation rewarding similarity
+over exploration.
+
+\emph{(iii)~The acoustic trace of influence persists but weakens
+slightly.} The matched-control excess remains positive in every era, peaks
+in the transition cohort ($\bar s^{*}=0.0382$), and falls to $0.0319$
+post ($t=3.34$, $p=0.0009$ for pre vs.\ post). Influence in the internet
+era is thus somewhat less acoustically imprinted---more status citation,
+less sound imitation---while the industry-level sound itself changes more
+slowly: the yearly centroid speed $E(t)$ of \cref{sec:model-temporal}
+drops from a mean of $1.93$ to $0.72$ $z$-units per year after 1995
+(Mann--Whitney $p<10^{-5}$), the slowest evolutionary rate in the record.
+
+For further study of music and culture, the combination of these three
+patterns suggests that connectivity alone does not produce cultural
+convergence: richer access widened \emph{whom} followers can cite
+(deeper past) while narrowing \emph{what} they absorb (fewer genres,
+weaker acoustic imprint). Any model of future genre evolution should
+therefore treat recommendation systems, not just artist choice, as part
+of the influence mechanism.
