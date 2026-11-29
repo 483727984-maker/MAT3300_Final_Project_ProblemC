@@ -22,3 +22,8 @@ code/.mplconfig/
 .~*
 slides_build/
 report/main_overleaf.pdf
+slides/*.nav
+slides/*.snm
+slides/*.aux
+slides/*.log
+slides/*.out
