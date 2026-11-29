@@ -10,13 +10,12 @@ artists) provides artist-level mean Spotify features for Model~II; the
 song-level \texttt{full\_music\_data.csv} and yearly
 \texttt{data\_by\_year.csv} are reserved for finer temporal analyses and
 are not used in the models below. This section documents the two cleaning
-pipelines and two data-quality audits whose findings shape every later
-model; the influence data require their own cleaning, and the feature
-data a different one, so we keep the two pipelines explicit and separate.
+pipelines and a data-quality audit whose findings shape every later model.
 
-\subsection{Cleaning of the Influence Data}\label{subsec:data-cleaning}
+\subsection{Cleaning Pipelines for the Influence and Feature Data}\label{subsec:data-cleaning}
 
-The raw influence file requires four repairs before it can be used.
+\emph{Influence data.} The raw influence file requires four repairs before
+it can be used.
 (i)~\emph{Identifier hygiene}: trailing whitespace in artist identifiers and
 names is trimmed. (ii)~\emph{Encoding artefacts}: mojibake in some artist
 names is repaired by re-decoding the affected strings. (iii)~\emph{Label
@@ -26,24 +25,19 @@ fields are cast to decade integers. After these repairs we check for
 duplicated directed pairs; none exist, so all 42{,}770 unique directed pairs
 are retained, spanning $N=5{,}603$ artists.
 
-\subsection{Cleaning Choices for Model~II}\label{subsec:data-cleaning-features}
+\emph{Feature data for Model~II.} We join \texttt{data\_by\_artist} to
+genre labels via \texttt{artist\_id} (genres taken from
+\texttt{influence\_data}; we do \emph{not} redefine Pop/Rock or other
+genres, see Assumption~A4), drop artists with missing or
+\texttt{Unknown} genre, select $p=11$ numeric features (danceability,
+energy, valence, tempo, loudness, acousticness, instrumentalness,
+liveness, speechiness, duration\_ms, popularity), and apply column-wise
+$z$-score standardization before computing Euclidean distances (see
+Model~II). Since \emph{popularity} is not comparable across eras---it
+rises almost monotonically from 1921 to 2020 in
+\texttt{data\_by\_year}---a within-year normalization variant is
+examined as a robustness check in Model~II.
 
-\begin{enumerate}
-  \item Join \texttt{data\_by\_artist} to genre labels via
-        \texttt{artist\_id}, where genres are taken from
-        \texttt{influence\_data} (we do \emph{not} redefine Pop/Rock or
-        other genres; see Assumption~A4).
-  \item Drop artists with missing genre or genre \texttt{Unknown}.
-  \item Select $p=11$ numeric features: danceability, energy, valence,
-        tempo, loudness, acousticness, instrumentalness, liveness,
-        speechiness, duration\_ms, popularity.
-  \item Apply column-wise $z$-score standardization before computing
-        Euclidean distances (see Model~II). We note that
-        \emph{popularity} is not comparable across eras---it rises almost
-        monotonically from 1921 to 2020 in \texttt{data\_by\_year}---so a
-        within-year normalization variant is examined as a robustness check
-        in Model~II.
-\end{enumerate}
 After cleaning we retain $n=5{,}599$ artists with both features and a genre
 label, covering 19 genres (Pop/Rock is the largest class). This similarity
 sample ($5{,}599$ artists) is not identical to the network sample

@@ -20,13 +20,12 @@ active-start decade \(t_i\), and a follower's active-start decade (the cohort cl
 generation, and the third is used to validate transmission.
 
 Model~II represents an artist by eleven Spotify coordinates (\cref{sec:model-similarity}); we use
-its nine \emph{sound} coordinates, dropping \texttt{liveness} and \texttt{popularity}. Liveness
-separates live from studio recordings --- a \(k\)-means run that includes it sets apart a
-589-song cluster almost entirely by liveness ($+4.7$ standard deviations) --- and
-popularity is not a property of the sound. All coordinates are \(z\)-scored across the artists of
-\texttt{data\_by\_artist.csv}. This is a deliberate difference from T5, which uses all eleven
-yearly aggregates and finds liveness the dominant 1970s driver; the robustness paragraph below
-shows that adding liveness back changes the indicator rankings only marginally.
+its nine \emph{sound} coordinates, dropping \texttt{liveness} (it sets apart a 589-song
+live-recording cluster almost by itself, $+4.7$ standard deviations) and \texttt{popularity}
+(not a property of the sound). All coordinates are \(z\)-scored across the artists of
+\texttt{data\_by\_artist.csv}; adding liveness back changes the indicator rankings only
+marginally (see the robustness discussion below). This is a deliberate difference from T5, which uses all
+eleven yearly aggregates and finds liveness the dominant 1970s driver.
 
 For each year with at least 20 jazz songs we compute the mean \(z\)-vector
 \(\mathbf{x}_J(y)\), smooth it with a centred three-year window, and interpolate between years.
@@ -60,7 +59,7 @@ duration (a style shift). The two readings are complementary.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{fig_t6_episodes.pdf}
+\includegraphics[width=0.85\textwidth]{fig_t6_episodes.pdf}
 \caption{Four jazz-specific episodes. (a) Speed of the jazz centroid; shaded bands mark the
 episodes. (b) Change in each feature around each episode, $\mathbf{x}_J(y+2)-\mathbf{x}_J(y-2)$ in
 \(z\)-units.}
@@ -110,8 +109,7 @@ most cited, and being ahead is not the same as being central.
 We rank artists by \(S_i=z(A_i)+z(H_i^*)\), the equal-weight sum of the two standardized sonic
 indicators, among the 59 artists with at least five jazz followers. Ranks are stable to
 the weights (Spearman 0.910--0.979 for \(A\) weights 0.3--0.7) and to the transmission shrinkage
-(raw and shrunk \(H\) correlate at 0.993). \cref{tab:t6-top} lists the top six;
-\cref{fig:t6-influencers} maps anticipation against transmission for all of them.
+(raw and shrunk \(H\) correlate at 0.993). \cref{tab:t6-top} lists the top six.
 
 \begin{table}[htbp]
 \centering
@@ -134,15 +132,6 @@ non-jazz followers.}
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{fig_t6_influencers.pdf}
-\caption{(a) Anticipation against transmission for artists with at least five jazz followers;
-bubble area is within-jazz Katz and colour is the active-start decade. (b) The top twelve by
-\(S=z(A)+z(H^*)\), annotated with the two component scores.}
-\label{fig:t6-influencers}
-\end{figure}
-
 \paragraph{Four roles.}
 The \emph{canon} (high \(K\)) is Charlie Parker (17.2), Lester Young (15.5), Miles
 Davis (13.9), Dizzy Gillespie, Thelonious Monk and John Coltrane (10.8). Their
@@ -161,22 +150,20 @@ BPM). The 1949 bebop break is visible in the cohort rather than in
 Parker's own deviation: Parker is the pure canon type (highest within-jazz
 Katz but $A=+0.26$, $H^*=+0.03$), while Bud Powell ($A=+0.72$) and
 Gillespie ($H^*=+0.31$) carry more of the directional signal. The 1950s
-add the LP and hard bop (Brubeck, Farlow, Silver, Clifford Brown); the
-late 1950s--60s separate canon from avant-garde---Coltrane and Miles stay
-central with negative anticipation while Ornette Coleman, Cecil Taylor,
-Hancock and Andrew Hill sit ahead of the centre; the 1970s is fusion
-(Tony Williams, McLaughlin, Weather Report, with Miles as the boundary
-bridge); the 1980s--2000s turn to crossover (Duke, Washington, James,
-Sanborn), with Wynton Marsalis marking the neoclassical reaction.
+add the LP and hard bop, the late 1950s--60s separate canon from
+avant-garde (Ornette Coleman, Cecil Taylor, Hancock and Andrew Hill ahead
+of a still-central Coltrane and Miles), the 1970s is fusion (Tony
+Williams, McLaughlin, Weather Report, with Miles as the boundary bridge),
+and the 1980s--2000s turn to crossover (Duke, Washington, James, Sanborn),
+with Wynton Marsalis marking the neoclassical reaction.
 
 Across the period the influence process has two mechanisms. \emph{Canonical transmission}
 reproduces the centre: the most cited artists define what the next generation sounds like (high
 \(K\), low \(A\) and \(H^*\)). \emph{Catalytic transmission} moves the centre: an artist's
 deviation points where the genre goes and the followers move towards it (high \(A\) and
 \(H^*\)). The largest movements occur when the second mechanism meets an opening that is not
-itself musical---the LP in the 1950s, electric instruments in the late 1960s, multitrack
-production in the 1980s: a change of recording format and production shifts the feature
-centroid before the influence network catches up.
+itself musical---the LP, electric instruments, multitrack production: a change of recording
+format shifts the feature centroid before the influence network catches up.
 
 \paragraph{Limits and robustness.}
 Only 285 of the 406 jazz artists have at least three songs, 175 have a usable
