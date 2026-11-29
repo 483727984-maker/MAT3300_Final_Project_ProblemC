@@ -367,9 +367,14 @@ left the acoustic trace positive but slightly weaker.
 %    work; (iii) recommendations for further study of music and culture.
 %------------------------------------------------------------------------------
 \newpage
+\begingroup
+\linespread{1.18}\selectfont
+\setlength{\parskip}{0.9em}
+
 \section*{A Document to the ICM Society}
 \addcontentsline{toc}{section}{A Document to the ICM Society}
 \label{sec:memo}
+
 \noindent\begin{tabular}{@{}ll@{}}
   \textbf{To:}      & The Integrative Collective Music (ICM) Society \\
   \textbf{From:}    & Team 123090276/123090452/123090773 \\
@@ -377,7 +382,7 @@ left the acoustic trace positive but slightly weaker.
   \textbf{Date:}    & November 29, 2026 \\
 \end{tabular}
 
-\medskip
+\bigskip
 \noindent\textbf{What our approach delivers.} We measured musical
 influence with a directed network rather than raw similarity counts. The
 distinction matters: most acoustic resemblance is homophily, and only a
@@ -403,15 +408,20 @@ collaborator credits would separate personal mentorship from stylistic
 lineage.
 
 \noindent\textbf{Recommendations for further study.}
-(1)~Test the algorithmic-recommendation hypothesis of Task~7 directly:
-our era comparison shows followers digging deeper into fewer traditions,
-but platform data (playlists, recommendation exposure) would be needed to
-attribute that pattern to recommender systems rather than to taste.
-(2)~Model reported edges jointly with the similarity space---for example,
-citation as a function of sonic distance---to disentangle status-driven
-from sound-driven citation.
-(3)~Replicate the matched-control design in other cultural domains (film,
-literature), where comparable influence declarations exist.
+\begin{enumerate}[leftmargin=1.6em, itemsep=0.35em, topsep=0.3em]
+  \item Test the algorithmic-recommendation hypothesis of Task~7
+        directly: our era comparison shows followers digging deeper into
+        fewer traditions, but platform data (playlists, recommendation
+        exposure) would be needed to attribute that pattern to
+        recommender systems rather than to taste.
+  \item Model reported edges jointly with the similarity space---for
+        example, citation as a function of sonic distance---to
+        disentangle status-driven from sound-driven citation.
+  \item Replicate the matched-control design in other cultural domains
+        (film, literature), where comparable influence declarations
+        exist.
+\end{enumerate}
+\endgroup
 
 %------------------------------------------------------------------------------
 % 5. REFERENCES — cite every external source of data, ideas, figures and code.
