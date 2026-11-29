@@ -98,29 +98,31 @@
 \begin{frame}{Q1: Who influences whom? Multi-step reach, not raw popularity}
   \small
   \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.44\textwidth}
       \begin{enumerate}
         \item \textbf{Edge:} influencer $\to$ follower, $w_{ij}=1$ (A1)
         \item \textbf{Score:} outgoing Katz
               $K_i=[(I-\alpha A)^{-1}\mathbf 1]_i$, $\alpha=0.10$
         \item \textbf{Check:} reverse PageRank as comparison measure
       \end{enumerate}
+    \end{column}
+    \begin{column}{0.52\textwidth}
       \begin{block}{Result}
         Direct and multi-step views agree in bulk (Spearman $\rho=0.953$) but
         \textbf{diverge at the top}: Chuck Berry (\ks{159} direct followers)
         outranks The Beatles (\ks{615}) --- his followers became transmission
-        hubs. Robust: $\rho\ge0.975$ over $\alpha\in[0.02,0.25]$; the 733
-        time-reversed edges ($1.7\%$) change nothing ($\rho=0.986$).
+        hubs. Robust to $\alpha\in[0.02,0.25]$ ($\rho\ge0.975$) and to the 733
+        time-reversed edges ($\rho=0.986$).
       \end{block}
     \end{column}
-    \begin{column}{0.44\textwidth}
-      \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{fig1_global_influence.png}
-    \end{column}
   \end{columns}
+  \begin{center}
+    \includegraphics[width=0.82\textwidth,height=0.35\textheight,keepaspectratio]{fig1_global_influence.png}
+  \end{center}
 \end{frame}
 
 % ============================== 4. Q2 ========================================
-\begin{frame}{Q2: Do artists in the same genre sound closer? Yes --- but similarity $\neq$ influence}
+\begin{frame}{Q2: Genres are real acoustic categories --- but similarity $\neq$ influence}
   \small
   \begin{itemize}
     \item \textbf{Measure:} 11 Spotify features, column-wise $z$-score,
@@ -138,9 +140,10 @@
     \bottomrule
   \end{tabular}
   \end{center}
+  \medskip
   \begin{itemize}
-    \item Genres are \textbf{real acoustic categories} --- the inequality holds
-          under both specifications.
+    \item The inequality holds under both specifications --- the genre
+          taxonomy tracks real differences in sound.
     \item \alert{But a small $d_{ij}$ does not imply a declared edge:} most
           acoustic resemblance is \emph{homophily}. Whether the reported edges
           carry \emph{excess} similarity is exactly the matched-control test of
@@ -150,9 +153,9 @@
 
 % ============================== 5. Q3 ========================================
 \begin{frame}{Q3: How do genre flows change over time? Peak, then silos}
-  \small
+  \footnotesize
   \begin{columns}[T]
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.48\textwidth}
       \begin{itemize}
         \item Aggregating Model I over the genre partition gives
               $F_{gh}(t)$ --- no new edge definition, conservation
@@ -161,6 +164,10 @@
               Katz-weighted \ks{0.53} already in the 1950s), then settles at
               \ks{0.18} --- later generations drew an increasingly
               within-genre diet.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
         \item \textbf{Influence decays with sonic distance:} Mantel
               $r=-0.41$, $p=0.0008$.
         \item \textbf{Hub asymmetry:} Pop/Rock supplies \ks{45\%} of
@@ -168,20 +175,27 @@
               exchange.
       \end{itemize}
     \end{column}
-    \begin{column}{0.50\textwidth}
-      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{genre_influence_over_time.pdf}
-    \end{column}
   \end{columns}
+  \begin{center}
+    \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{genre_influence_over_time.pdf}
+  \end{center}
 \end{frame}
 
 % ============================== 6. Q4 ========================================
 \begin{frame}{Q4: Does influence leave an acoustic trace? Yes --- modest but extremely consistent}
-  \small
+  \footnotesize
   \begin{columns}[T]
-    \begin{column}{0.52\textwidth}
+    \begin{column}{0.44\textwidth}
       \textbf{Design:} each reported edge vs.\ $K{=}10$ controls matched on
       genre \emph{and} start decade; excess
       $s^{*}=s(i,j)-\overline{s(i,j')}$.
+      \medskip
+
+      \textbf{Twist:} the trace \emph{weakens} for the most influential
+      artists ($0.040\to0.028$ top Katz quintile) --- a status component of
+      citation.
+    \end{column}
+    \begin{column}{0.52\textwidth}
       \begin{block}{Result}
         $\bar s^{*}=\ks{0.0354}$, CI $[0.0347,0.0360]$, $70.1\%$ positive,
         $p<10^{-15}$ $\Rightarrow$ the similarity data \textbf{do support} the
@@ -190,14 +204,11 @@
         more contagious than \emph{structural} ones ($\approx0.03$); only
         danceability and valence also track \emph{directionally}.
       \end{block}
-      \textbf{Twist:} the trace \emph{weakens} for the most influential
-      artists ($0.040\to0.028$ top Katz quintile) --- a status component of
-      citation.
-    \end{column}
-    \begin{column}{0.44\textwidth}
-      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{dose_response_excess.pdf}
     \end{column}
   \end{columns}
+  \begin{center}
+    \includegraphics[width=0.80\textwidth,height=0.33\textheight,keepaspectratio]{dose_response_excess.pdf}
+  \end{center}
 \end{frame}
 
 % ============================== 7. Q5 ========================================
