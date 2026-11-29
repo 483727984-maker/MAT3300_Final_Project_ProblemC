@@ -190,10 +190,11 @@ def main() -> None:
         text = text.replace(f"@@{k}@@", str(val))
     OUT_TEX.write_text(text, encoding="utf-8")
 
-    if OUT_FIG.exists():
-        shutil.rmtree(OUT_FIG)
-    OUT_FIG.mkdir()
-    shutil.copyfile(FIG / "fig_t6_timeline.pdf", OUT_FIG / "fig_t6_timeline.pdf")
+    OUT_FIG.mkdir(exist_ok=True)
+    for src, dst in [("fig1_genre_timeline.pdf", "fig_t6_timeline.pdf"),
+                     ("fig2_revolutions.pdf", "fig_t6_episodes.pdf"),
+                     ("fig5_influencers.pdf", "fig_t6_influencers.pdf")]:
+        shutil.copyfile(FIG / src, OUT_FIG / dst)
     print(f"Wrote {OUT_TEX}")
     print(f"Staged figures in {OUT_FIG}")
 
@@ -201,65 +202,134 @@ def main() -> None:
 TEMPLATE = r"""
 \subsection{The Jazz Influence Process over Time (Task~6)}\label{subsec:t6-jazz}
 
-Task~6 asks for the influence process of one genre over time. We study jazz, continuing the
-subnetwork of \cref{subsec:q1-jazz} (@@JNET@@ artists, @@JJ@@ edges) and checking it against the
-revolution windows of T5 (\cref{subsec:t5-revolutions}). The data are the @@EDGES@@ influence
-edges (Assumption~A3), @@J_A@@ jazz-labelled artists, and @@J_SONGS@@ jazz songs by
-@@J_SONG_ARTISTS@@ artists; @@J_USED@@ artists have at least three songs. The timeline is the
-yearly centroid \(\mathbf{x}_J(y)\) of the nine sound features of Model~II (liveness and
-popularity excluded; adding liveness changes the rankings only marginally), from @@TL_MIN@@ to
-@@TL_MAX@@.
+Task~6 asks for the influence process of musical evolution over time in one genre, for indicators
+that reveal the dynamic influencers, and for an explanation of how the genre and its artists
+changed. We study jazz. The choice continues \cref{subsec:q1-jazz}: the Jazz-induced subnetwork
+there (@@JNET@@ artists, @@JJ@@ edges) is the genre subnetwork examined in Model~I, and it spans the
+whole record. It also gives the revolution windows of T5 (\cref{subsec:t5-revolutions}) a
+genre-level test: the question is not only whether a decade is a revolution in the all-genre
+catalogue, but which jazz artists moved, and whether their followers moved with them.
 
-\paragraph{Trajectory and episodes.}
-PC1 of the yearly centroids explains @@PC1@@\%: acoustic, short recordings at one end and electric,
-long ones at the other. The 1930s is the most acoustic and shortest decade (acousticness
-@@D1930AC@@, duration @@D1930DUR@@ min, tempo @@D1930TEMPO@@ BPM); the 1970s is the most electric,
-highest-energy and longest (acousticness @@D1970AC@@, energy @@D1970EN@@, duration @@D1970DUR@@
-min); the 1980s--2000s recover part way (acousticness @@D1980AC@@, @@D1990AC@@, @@D2000AC@@).
-Four episodes stand out: 1949 (@@EP49@@), 1954 (@@EP54@@, consistent with the LP), 1969
-(@@EP69@@, fusion) and 1980 (@@EP80@@, crossover). The 1969 episode is the jazz face of T5's
-strong 1970s window; the 1954 change is a format shift.
+\paragraph{A release-year timeline.}
+We use the same @@EDGES@@ edges as Model~I under Assumption~A3, including the @@REV@@ time-order
+reversals. @@J_A@@ artists carry the Jazz label; @@JNET@@ of them form the both-endpoints-jazz
+subnetwork of \cref{subsec:q1-jazz}. The Spotify files contain @@J_SONGS@@ jazz songs by
+@@J_SONG_ARTISTS@@ of these artists; @@J_USED@@ artists have at least three songs and can be given
+a stable feature vector. Three clocks are kept separate: a song's release year \(y\), an artist's
+active-start decade \(t_i\), and a follower's active-start decade (the cohort clock of
+\cref{subsec:q1-cohorts}). The first describes the genre's sound, the second places an artist's
+generation, and the third is used to validate transmission.
+
+Model~II represents an artist by eleven Spotify coordinates (\cref{sec:model-similarity}); we use
+its nine \emph{sound} coordinates, dropping \texttt{liveness} and \texttt{popularity}. Liveness
+separates live from studio recordings --- a \(k\)-means run that includes it sets apart a
+@@LIV_SIZE@@-song cluster almost entirely by liveness ($@@LIV_Z@@$ standard deviations) --- and
+popularity is not a property of the sound. All coordinates are \(z\)-scored across the artists of
+\texttt{data\_by\_artist.csv}. This is a deliberate difference from T5, which uses all eleven
+yearly aggregates and finds liveness the dominant 1970s driver; the robustness paragraph below
+shows that adding liveness back changes the indicator rankings only marginally.
+
+For each year with at least 20 jazz songs we compute the mean \(z\)-vector
+\(\mathbf{x}_J(y)\), smooth it with a centred three-year window, and interpolate between years.
+This leaves a reliable series from @@TL_MIN@@ to @@TL_MAX@@; earlier and later years are too sparse
+for a yearly curve, and the 2010s (22 songs) are excluded from the decade summaries. A principal
+component analysis of the yearly centroids gives PC1 @@PC1@@\% (acoustic and short recordings at
+the positive end, long and electric ones at the negative end; loadings @@LOAD1@@) and PC2
+@@PC2@@\% (loadings @@LOAD2@@). \cref{fig:t6-timeline} shows the decade trajectory and the
+standardized decade centroids.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{fig_t6_timeline.pdf}
-\caption{Jazz decade centroids in the first two principal components of the yearly release-year
-centroids; arrows follow the decades.}
+\includegraphics[width=\textwidth]{fig_t6_timeline.pdf}
+\caption{Jazz sonic timeline. (a) Decade centroids in the first two principal components of the
+yearly release-year centroids; arrows follow the decades. (b) Standardized decade centroids of the
+nine sound features.}
 \label{fig:t6-timeline}
 \end{figure}
 
-\paragraph{Indicators and validation.}
-For artist \(i\) with \(n_i\ge3\) songs, let \(r_i=n_i^{-1}\sum_{s\in i}(\tilde{\mathbf{x}}_s-
-\mathbf{x}_J(y_s))\). Originality is \(N_i=\|r_i\|_\Sigma\); anticipation is
-\(A_i=\cos(r_i,\Delta_i)\) with \(\Delta_i=\mathbf{x}_J(t_i+10)-\mathbf{x}_J(t_i)\); transmission
-is the mean \(\cos(r_j,r_i)\) over later followers, shrunk as \(H_i^*=H_i n_i^H/(n_i^H+3)\).
-Reach is \(K_i\) (within-jazz Katz, \cref{subsec:q1-jazz}) and \(B_i\) (non-jazz followers). The
-indicators are defined for @@N_ANT@@ artists; @@N_FOL@@ have a usable \(H^*\) and @@N_ELIG@@ have
-at least five jazz followers. On @@N_PAIRS@@ jazz$\to$jazz pairs with later followers, the mean
-alignment is @@ADOPT_OBS@@ against a within-decade permutation null of
-@@ADOPT_NULL@@\(\pm\)@@ADOPT_SD@@ (@@ADOPT_P@@; 95\% CI [@@ADOPT_LO@@,@@ADOPT_HI@@]);
-@@ADOPT_POS@@ of real pairs are positive against @@ADOPT_NULLPOS@@. This complements Task~4's
-matched-control test: the followers move towards the influencer's deviation. The indicators are
-nearly orthogonal (\(A\)--\(K\) @@CORR_AK@@, \(N\)--\(K\) @@CORR_NK@@, \(H^*\)--\(K\) @@CORR_HK@@),
-so they identify different roles.
+The trajectory is a loop. The 1930s centroid is the most acoustic and the shortest of the series
+(acousticness @@D1930AC@@, duration @@D1930DUR@@ min, tempo @@D1930TEMPO@@ BPM, valence
+@@D1930VAL@@); the 1950s--60s lengthen and darken; the 1970s is the most electric, highest-energy
+and longest decade (acousticness @@D1970AC@@, energy @@D1970EN@@, duration @@D1970DUR@@ min); and
+the 1980s--2000s recover part way towards an acoustic sound (@@D1980AC@@, @@D1990AC@@,
+@@D2000AC@@) without returning to the 1930s values.
+
+\paragraph{Four jazz-specific episodes.}
+The speed \(\|\mathbf{x}_J(y+2)-\mathbf{x}_J(y-2)\|\) has four well-separated local maxima, at
+@@EP_LIST@@ (\cref{fig:t6-episodes}). Their feature decompositions separate a stylistic break, a
+format change, an electric turn and a crossover reversal:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.15em]
+\item 1949: @@EP49@@ --- the small-group bebop break with swing;
+\item 1954: @@EP54@@ --- consistent with the LP replacing the 78-rpm single;
+\item 1969: @@EP69@@ --- fusion and electric instruments;
+\item 1980: @@EP80@@ --- crossover, smooth jazz and the start of the acoustic revival.
+\end{itemize}
+The 1969 episode is the jazz face of T5's strong 1970s window (\cref{fig:t5-dual}), and the 1954
+format shift corresponds to T5's network-only weak 1950s window. T5 reaches the 1970s through
+liveness (a production shift); the jazz-only space reaches it through acousticness, energy and
+duration (a style shift). The two readings are complementary.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_t6_episodes.pdf}
+\caption{Four jazz-specific episodes. (a) Speed of the jazz centroid; shaded bands mark the
+episodes. (b) Change in each feature around each episode, $\mathbf{x}_J(y+2)-\mathbf{x}_J(y-2)$ in
+\(z\)-units.}
+\label{fig:t6-episodes}
+\end{figure}
+
+\paragraph{Indicators of dynamic influence.}
+For artist \(i\) with \(n_i\ge3\) songs, let
+\begin{equation}\label{eq:t6-r}
+r_i=\frac{1}{n_i}\sum_{s\in i}\bigl(\tilde{\mathbf{x}}_s-\mathbf{x}_J(y_s)\bigr)
+\end{equation}
+be the \emph{time-adjusted deviation}: the average of the song vectors, each centred on the jazz
+sound of its release year. The four indicators are:
+\begin{align}
+N_i&=\|r_i\|_\Sigma, \label{eq:t6-N}\\
+A_i&=\cos(r_i,\Delta_i),\qquad \Delta_i=\mathbf{x}_J(t_i+10)-\mathbf{x}_J(t_i),
+\label{eq:t6-A}\\
+H_i&=\frac{1}{n_i^H}\sum_{j:\,i\to j,\ t_j>t_i}\cos(r_j,r_i),\qquad
+H_i^*=H_i\,\frac{n_i^H}{n_i^H+3}, \label{eq:t6-H}
+\end{align}
+where \(N_i\) is originality (Mahalanobis length), \(A_i\) is anticipation (does the artist's
+deviation point where the genre went over the next decade?), and \(H_i^*\) is transmission (did the
+followers who name \(i\) move in \(i\)'s direction?), shrunk for small follower counts. Reach is
+measured by \(K_i\), the within-jazz Katz score of \cref{subsec:q1-jazz}, and by \(B_i\), the number
+of non-jazz followers; the Jazz$\to$Pop/Rock block alone contains @@J_POP@@ edges
+(\cref{subsec:q3-inf-time}). The sonic indicators are defined for @@N_ANT@@ artists; @@N_FOL@@ have
+a usable transmission score and @@N_ELIG@@ have at least five jazz followers.
+
+\paragraph{Validation.}
+There are @@N_PAIRS@@ jazz$\to$jazz pairs with a later follower and at least three songs for both
+artists. The mean alignment is @@ADOPT_OBS@@. A within-decade permutation null (2{,}000 draws)
+gives @@ADOPT_NULL@@ \(\pm\) @@ADOPT_SD@@, so @@ADOPT_P@@; the bootstrap 95\% interval is
+\([@@ADOPT_LO@@,@@ADOPT_HI@@]\). @@ADOPT_POS@@ of the real pairs are positive against
+@@ADOPT_NULLPOS@@ in the null. The effect is modest but real: reported influence is visible as a
+small average movement of the follower's music in the influencer's direction. This complements the
+matched-control similarity test of Task~4, which asks whether followers are closer to their
+influencers than to controls; the present test asks whether they move \emph{towards} the
+influencer's deviation from their own era.
+
+The indicators are not redundant: \(N\)--\(A\) @@CORR_NA@@, \(N\)--\(K\) @@CORR_NK@@,
+\(A\)--\(K\) @@CORR_AK@@, \(H^*\)--\(K\) @@CORR_HK@@. Originality is negatively related to citation
+(@@CORR_NF@@ with future followers), anticipation is nearly independent of it (@@CORR_AF@@), and
+transmission is the closest to future citation (@@CORR_HF@@). The most novel artists are not the
+most cited, and being ahead is not the same as being central.
 
 \paragraph{Dynamic influencers.}
-We rank by \(S_i=z(A_i)+z(H_i^*)\) among the @@N_ELIG@@ artists with at least five followers;
-ranks are stable to the weights (Spearman @@WEIGHT_RHO@@). \cref{tab:t6-top} gives the top twelve.
-The canon (high \(K\)) is Charlie Parker (@@K_PARKER@@), Lester Young (@@K_YOUNG@@), Miles Davis
-(@@K_MILES@@) and John Coltrane (@@K_COLTRAINE@@); the catalysts (high \(A\) and \(H^*\)) are Dave
-Brubeck (@@A_BRUBECK@@/@@H_BRUBECK@@), Tal Farlow (@@A_FARLOW@@), George Duke, Grover Washington,
-Jr., David Sanborn and Bob James; the prophets (high \(A\), low \(H^*\)) include Herbie Hancock
-(@@A_HANCOCK@@/@@H_HANCOCK@@) and Andrew Hill (@@A_HILL@@/@@H_HILL@@); the bridges are Miles
-(@@B_MILES@@ non-jazz followers), Nat King Cole (@@B_NAT@@), Coltrane (@@B_COLTRAINE@@), Quincy
-Jones (@@B_QUINCY@@) and Sun Ra (@@B_SUNRA@@).
+We rank artists by \(S_i=z(A_i)+z(H_i^*)\), the equal-weight sum of the two standardized sonic
+indicators, among the @@N_ELIG@@ artists with at least five jazz followers. Ranks are stable to
+the weights (Spearman @@WEIGHT_RHO@@ for \(A\) weights 0.3--0.7) and to the transmission shrinkage
+(raw and shrunk \(H\) correlate at @@SHRINK@@). \cref{tab:t6-top} gives the top twelve;
+\cref{fig:t6-influencers} maps anticipation against transmission.
 
 \begin{table}[htbp]
 \centering
 \small
 \caption{Top twelve dynamic influencers. \(N\) originality, \(A\) anticipation, \(H^*\)
-transmission, ``Followers'' usable jazz followers, \(K\) within-jazz Katz, \(B\) non-jazz
-followers.}
+transmission, ``Followers'' the number of usable jazz followers, \(K\) within-jazz Katz, \(B\)
+non-jazz followers.}
 \label{tab:t6-top}
 \begin{tabular}{rlccccccc}
 \toprule
@@ -270,29 +340,71 @@ followers.}
 \end{tabular}
 \end{table}
 
-\paragraph{How jazz changed.}
-The swing baseline is acoustic and short; Young is its canon and Cab Calloway a bridge
-(@@B_CALLOWAY@@). In 1949 Parker has the highest \(K\) but only \(A=@@A_PARKER@@\) and
-\(H^*=@@H_PARKER@@\): the break is visible in the cohort, while Powell (\(A=@@A_POWELL@@\)) and
-Gillespie (\(H^*=@@H_GILLESPIE@@\)) carry the direction. The 1950s add the LP and hard bop:
-Brubeck, Farlow (\(A=@@A_FARLOW@@\)), Silver (\(A=@@A_SILVER@@\)/\(H^*=@@H_SILVER@@\)) and Brown
-(\(A=@@A_BROWN@@\)). The 1960s separate the canon from the avant-garde: Coltrane and Miles stay
-central but with negative \(A\), while Ornette Coleman (\(A=@@A_ORNETTE@@\)/\(H^*=@@H_ORNETTE@@\)),
-Cecil Taylor (\(A=@@A_CECIL@@\)), Hancock and Hill are ahead. The 1970s is fusion (Hancock, Tony
-Williams \(A=@@A_TONY@@\), McLaughlin \(A=@@A_MCLAUGHLIN@@\)/\(H^*=@@H_MCLAUGHLIN@@\), Weather
-Report); the 1980s--2000s turn to crossover (Duke \(A=@@A_DUKE@@\)/\(H^*=@@H_DUKE@@\),
-Washington \(A=@@A_GROVER@@\)/\(H^*=@@H_GROVER@@\), James \(A=@@A_JAMES@@\)/\(H^*=@@H_JAMES@@\),
-Sanborn \(A=@@A_SANBORN@@\)/\(H^*=@@H_SANBORN@@\); Marsalis \(A=@@A_MARSALIS@@\) marks the
-neoclassical reaction). Canonical transmission reproduces the centre (high \(K\), low \(A/H^*\));
-catalytic transmission moves it (high \(A\) and \(H^*\)); the largest moves coincide with
-non-musical openings---the LP, electric instruments, multitrack production.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_t6_influencers.pdf}
+\caption{(a) Anticipation against transmission for artists with at least five jazz followers;
+bubble area is within-jazz Katz and colour is the active-start decade. (b) The top twelve by
+\(S=z(A)+z(H^*)\), annotated with the two component scores.}
+\label{fig:t6-influencers}
+\end{figure}
 
-\paragraph{Limits.}
-Only @@J_USED@@ of @@J_A@@ artists have at least three songs and @@N_ELIG@@ have at least five
-followers; the 2010s are excluded; active-start is a decade; the genre label is coarse; this is an
-association, not a causal effect. Leave-one-out centroids, adding liveness, a five-year horizon and
-alternative weights change the rankings only marginally (Spearman @@LOO_N@@/@@LOO_A@@,
-@@LIV_N@@/@@LIV_A@@, @@H5@@); details in \cref{sec:validation}.
+\paragraph{Four roles.}
+The \emph{canon} (high \(K\)) is Charlie Parker (@@K_PARKER@@), Lester Young (@@K_YOUNG@@), Miles
+Davis (@@K_MILES@@), Dizzy Gillespie, Thelonious Monk and John Coltrane (@@K_COLTRAINE@@). Their
+anticipation is mixed and often negative, because they define the centre of their generation. The
+\emph{catalysts} have high \(A\) and high \(H^*\): Dave Brubeck (@@A_BRUBECK@@/@@H_BRUBECK@@), George
+Duke, Tal Farlow (@@A_FARLOW@@), Grover Washington, Jr., David Sanborn and Bob James. The
+\emph{prophets} are ahead but not copied: Duke Jordan, Shelly Manne, Jimmy Giuffre and John Lewis,
+with Herbie Hancock (@@A_HANCOCK@@/@@H_HANCOCK@@), Lee Morgan and Andrew Hill in the 1960s
+generation. The \emph{bridges} export influence beyond jazz: Miles Davis (@@B_MILES@@ non-jazz
+followers), Nat King Cole (@@B_NAT@@), John Coltrane (@@B_COLTRAINE@@), Quincy Jones (@@B_QUINCY@@)
+and Sun Ra (@@B_SUNRA@@).
+
+\paragraph{How jazz changed.}
+The swing baseline is acoustic and short (1930s: @@D1930AC@@, @@D1930DUR@@ min, @@D1930TEMPO@@
+BPM); Lester Young is the pure canon type ($K=@@K_YOUNG@@$, $A=@@A_YOUNG@@$), and Cab Calloway is a
+bridge (@@B_CALLOWAY@@ non-jazz followers). The 1949 bebop break
+is visible in the cohort, not in Parker's distance from it: Parker has the highest within-jazz Katz
+(@@K_PARKER@@) but only $A=@@A_PARKER@@$ and $H^*=@@H_PARKER@@$; Bud Powell ($A=@@A_POWELL@@$) and
+Gillespie ($H^*=@@H_GILLESPIE@@$) carry more of the directional signal. The 1950s add the LP and
+hard bop: Brubeck (@@A_BRUBECK@@/@@H_BRUBECK@@), Farlow ($A=@@A_FARLOW@@$), Horace Silver
+($A=@@A_SILVER@@$/$H^*=@@H_SILVER@@$) and Clifford Brown ($A=@@A_BROWN@@$). The late 1950s--60s
+separate the canon from the avant-garde: Coltrane and Miles remain central ($K=@@K_COLTRAINE@@$
+and @@K_MILES@@) with negative anticipation, while Ornette Coleman
+($A=@@A_ORNETTE@@$/$H^*=@@H_ORNETTE@@$, @@B_ORNETTE@@ non-jazz followers), Cecil Taylor
+($A=@@A_CECIL@@$, $K=@@K_CECIL@@$), Herbie Hancock ($A=@@A_HANCOCK@@$/$H^*=@@H_HANCOCK@@$) and
+Andrew Hill ($A=@@A_HILL@@$/$H^*=@@H_HILL@@$) are ahead of the centre. The 1970s is fusion:
+Hancock, Tony Williams ($A=@@A_TONY@@$), John McLaughlin ($A=@@A_MCLAUGHLIN@@$/$H^*=@@H_MCLAUGHLIN@@$,
+@@B_MCLAUGHLIN@@ non-jazz followers) and Weather Report (@@B_WEATHER@@ non-jazz followers), with
+Miles as the boundary bridge. The 1980s--2000s turn to crossover: George Duke
+(@@A_DUKE@@/@@H_DUKE@@), Grover Washington, Jr. (@@A_GROVER@@/@@H_GROVER@@), Bob James
+(@@A_JAMES@@/@@H_JAMES@@) and David Sanborn (@@A_SANBORN@@/@@H_SANBORN@@), with Wynton Marsalis
+($A=@@A_MARSALIS@@$) marking the neoclassical reaction but having no usable jazz follower in this
+edge set.
+
+Across the period the influence process has two mechanisms. \emph{Canonical transmission}
+reproduces the centre: the most cited artists define what the next generation sounds like, which
+shows up as high \(K\) with low \(A\) and \(H^*\). \emph{Catalytic transmission} moves the centre: an
+artist's deviation points where the genre goes and the followers move towards it, which shows up as
+high \(A\) and \(H^*\). The largest movements occur when the second mechanism meets an opening that
+is not itself musical --- the LP in the 1950s, electric instruments and amplification in the late
+1960s, and multitrack production in the 1980s. This is also where the social and technological
+dimension of the problem enters the network: it enters as a change of recording format and
+production that shifts the feature centroid before the influence network catches up.
+
+\paragraph{Limits and robustness.}
+Only @@J_USED@@ of the @@J_A@@ jazz artists have at least three songs, @@N_FOL@@ have a usable
+transmission score, and @@N_ELIG@@ have at least five followers; the ranking is therefore
+descriptive rather than definitive. The 2010s (22 songs) are excluded; the 1920s contain only 9.
+Active-start is a decade, it comes from AllMusic while the features come from Spotify, and a
+song's year is its release year, not its composition year. Career averages are replaced by
+song-level residuals, but the genre label remains coarse: ``Jazz'' covers swing, bebop, free jazz
+and smooth jazz. Leave-one-out centroids change the originality and anticipation rankings by
+Spearman @@LOO_N@@ and @@LOO_A@@; adding liveness gives @@LIV_N@@ and @@LIV_A@@; a five-year
+anticipation horizon gives @@H5@@. The transmission test controls for decade composition but not
+for shared scene or label, and it is an association between reported influence and sonic
+direction, not a causal effect.
 """
 
 

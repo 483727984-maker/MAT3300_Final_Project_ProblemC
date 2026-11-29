@@ -547,32 +547,6 @@ def main():
     fig.savefig(FIG / "fig1_genre_timeline.pdf")
     plt.close(fig)
 
-    # ---- compact single-panel trajectory for the joint report (Task 6)
-    fig, ax = plt.subplots(figsize=(6.4, 4.4))
-    dec_pts = [d for d in sorted(decade_z) if 1930 <= d <= 2000]
-    D = np.array([[decade_z[d][f] for f in FEATURES] for d in dec_pts])
-    DP = pca.transform(D)
-    cols = plt.cm.viridis(np.linspace(0.04, 0.94, len(dec_pts)))
-    ax.scatter(DP[:, 0], DP[:, 1], c=cols, s=62, zorder=3,
-               edgecolors="white", linewidths=0.7)
-    for k in range(len(dec_pts) - 1):
-        ax.annotate("", xy=(DP[k + 1, 0], DP[k + 1, 1]),
-                    xytext=(DP[k, 0], DP[k, 1]),
-                    arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.1,
-                                    shrinkA=8, shrinkB=8))
-    for k, d in enumerate(dec_pts):
-        ax.annotate(f"{d}s", (DP[k, 0], DP[k, 1]), fontsize=8.5, zorder=4,
-                    xytext=(6, 4), textcoords="offset points",
-                    bbox=dict(facecolor="white", alpha=0.65, edgecolor="none", pad=0.8))
-    ax.set_xlabel(f"PC1 ({100 * pca.explained_variance_ratio_[0]:.0f}% of trajectory variance)")
-    ax.set_ylabel(f"PC2 ({100 * pca.explained_variance_ratio_[1]:.0f}%)")
-    ax.set_title("Jazz decade centroids")
-    ax.margins(0.14)
-    fig.tight_layout()
-    fig.savefig(FIG / "fig_t6_timeline.png", dpi=200)
-    fig.savefig(FIG / "fig_t6_timeline.pdf")
-    plt.close(fig)
-
     # ---- fig 2: velocity + episode decomposition
     fig, axes = plt.subplots(1, 2, figsize=(10.6, 4.1),
                             gridspec_kw={"width_ratios": [1.25, 1.0]})
