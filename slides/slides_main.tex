@@ -1,5 +1,5 @@
 % ==============================================================================
-% MAT3300 Final Project — Presentation slides (Beamer, 16:9, 10 pages)
+% MAT3300 Final Project — Presentation slides (Beamer, 16:9, 8 pages)
 % Companion to report/main_overleaf.tex. All numbers match the report.
 % Compile: latexmk -pdf slides_main.tex
 % ==============================================================================
@@ -40,18 +40,18 @@
 
 \begin{document}
 
-% ============================== 1. COVER =====================================
+% ============================== 1. COVER + STORYLINE =========================
 \begin{frame}[plain]
-  \titlepage
-  \vskip -1.5em
+  \vskip 1mm
   \begin{center}
-  \small\itshape One question: does \textbf{reported} influence leave an audible
-  footprint in the music itself --- and how did the internet change it?
+    {\color{accent}\LARGE\bfseries Measuring Musical Influence}\\[1.5mm]
+    {\small A Directed-Network Approach to the Evolution of Music}\\[1mm]
+    {\scriptsize Li Peixuan (123090276) \quad Qian Chenghao (123090452) \quad
+     Yu Zihan (123090773)}\\[0.8mm]
+    {\scriptsize MAT3300 Mathematical Modeling $\cdot$ CUHK-Shenzhen $\cdot$
+     2021 ICM-D / Problem C}
   \end{center}
-\end{frame}
-
-% ============================== 2. STORYLINE =================================
-\begin{frame}{The storyline in one slide}
+  \vskip 3mm
   \begin{center}
   \begin{tikzpicture}[node distance=2.5mm,
       box/.style={draw=accent,fill=softgrey,rounded corners=2pt,text width=19mm,inner sep=2pt,
@@ -75,8 +75,8 @@
     \node[below=1mm of m5,lab]{Q5--Q7};
   \end{tikzpicture}
   \end{center}
-  \smallskip
-  \small
+  \medskip
+  {\footnotesize
   \begin{itemize}
     \item \textbf{One thread:} each model inherits the previous one's output ---
           the same cleaned network, the same follower-start-decade clock (A2),
@@ -88,9 +88,10 @@
           silos $\;\to\;$ matched controls confirm an acoustic trace
           ($\bar s^{*}=\ks{0.0354}$) $\;\to\;$ the only dual-channel revolution is
           the \ks{1970s}; the internet era \emph{deepened} silos.
-    \item \textbf{Every claim is stress-tested} (attenuation scans, permutation
-          tests, control variation) --- summary on the last slide.
-  \end{itemize}
+    \item \textbf{One question throughout:} does \textbf{reported} influence
+          leave an audible footprint in the music itself --- and how did the
+          internet change it? Every claim is stress-tested (last slide).
+  \end{itemize}}
 \end{frame}
 
 % ============================== 3. Q1 ========================================
@@ -253,12 +254,12 @@
   (crossover) mirror Q5's windows --- 1969 is jazz's face of the strong 1970s.
 \end{frame}
 
-% ============================== 9. Q7 ========================================
-\begin{frame}{Q7: Did the internet change influence? Deeper past, narrower sourcing}
+% ============================== 8. Q7 + CONCLUSION ===========================
+\begin{frame}{Q7: Did the internet change influence? --- and what we conclude}
+  \footnotesize
   Re-slicing the \emph{same} measures by follower era (pre 1930s--80s /
   transition 1990s / post 2000s--10s) --- no new model:
   \begin{center}
-  \small
   \begin{tabular}{lccc}
     \toprule
     & Pre & Transition & Post \\
@@ -270,37 +271,28 @@
     \bottomrule
   \end{tabular}
   \end{center}
-  \begin{block}{Takeaway}
-    Connectivity alone does not force convergence: richer access widens
-    \emph{whom} followers cite (deeper past) while narrowing \emph{what} they
-    absorb (fewer genres, weaker acoustic imprint, slower $E(t)$
-    $1.93\to0.72$). Recommendation systems belong inside the influence
-    mechanism, not outside it.
-  \end{block}
-\end{frame}
-
-% ============================== 10. CONCLUSION ===============================
-\begin{frame}{Conclusion, validation and limitations}
-  \textbf{One network, one clock, one thread.}
-  \begin{itemize}
-    \item \textbf{T1--T2} Katz ranks propagated reach; \textbf{T3} genres are
-          real but flow peaked mid-century; \textbf{T4} the trace is real
-          ($\bar s^{*}=0.0354$) and style-specific; \textbf{T5--T6} only the
-          1970s is a dual-channel revolution, jazz reproduces the roles in
-          miniature; \textbf{T7} the internet deepened silos.
-  \end{itemize}
-  \medskip
-  \begin{block}{Validation --- every headline number is stress-tested}
-    Katz stable over all admissible $\alpha$ ($\rho\ge0.975$); genre-label
-    permutation destroys the cross-genre pattern ($z\le-10$, below $-45$ after
-    the 1980s); Mantel survives 5{,}000 permutations; tripling controls moves
-    $\bar s^{*}$ by $0.0004$; excluding reversed edges moves nothing by more
-    than $0.023$.
-  \end{block}
-  \textbf{Limitations.} One acoustic snapshot per artist (consistency, not
-  before/after proof); edges are self-declared (status contamination --- the
-  negative dose--response is its fingerprint); one coarse genre label per
-  artist.
+  \smallskip
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Takeaway --- and the whole story}
+        Richer access widens \emph{whom} followers cite (deeper past) while
+        narrowing \emph{what} they absorb. T1--T4 established \emph{who} and
+        \emph{how surely}; T5--T7 show the same machinery \emph{moving over
+        time} --- one 1970s revolution, silos deepening since.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Validation \& limitations}
+        \textbf{Stress-tested:} Katz stable over all admissible $\alpha$
+        ($\rho\ge0.975$); genre-label permutation destroys the cross-genre
+        pattern ($z\le-10$); Mantel survives 5{,}000 permutations; tripling
+        controls moves $\bar s^{*}$ by $0.0004$.\\
+        \textbf{Limits:} one acoustic snapshot per artist; self-declared
+        edges carry a status component (the negative dose--response is its
+        fingerprint).
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \end{document}
