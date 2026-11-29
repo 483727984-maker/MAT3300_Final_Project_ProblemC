@@ -28,9 +28,7 @@ agreement (or disagreement) is itself informative.
 
 \paragraph{Out-degree.}
 The number of artists who directly name \(i\) as an influence,
-\begin{equation}
-d_i^{\text{out}}=\sum_{j} A_{ij}, \qquad A_{ij}=\mathbf{1}[i\to j\in E],
-\end{equation}
+$d_i^{\text{out}}=\sum_{j} A_{ij}$ with $A_{ij}=\mathbf{1}[i\to j\in E]$,
 measures \emph{direct} reach. It is transparent but blind to indirect
 transmission.
 
@@ -56,22 +54,19 @@ PageRank scores a node by the PageRank of the nodes that point to it. On the
 raw edge direction, that would measure \emph{receiving} influence. We therefore
 compute PageRank on the reversed graph \(G^{\leftarrow}\), in which every edge
 is flipped so that a follower endorses its influencer:
-\begin{equation}\label{eq:rpr}
-\mathrm{PR}^{\text{rev}}_i=\frac{1-\delta}{N}
- +\delta\sum_{j\to i\,\in\,G^{\leftarrow}}\frac{\mathrm{PR}^{\text{rev}}_j}{d_j^{\leftarrow,\text{out}}},
- \qquad \delta=0.85,
-\end{equation}
-where \(d_j^{\leftarrow,\text{out}}\) is \(j\)'s out-degree within the
-reversed graph (equivalently, its in-degree in \(G\)), so that recognition
-flows from reported followers back to the artists they credit. We state
-this reversal explicitly because it is the difference between
-``being shaped by important artists'' and ``shaping important artists''.
+\(\mathrm{PR}^{\text{rev}}_i=\frac{1-\delta}{N}
++\delta\sum_{j\to i\,\in\,G^{\leftarrow}}\mathrm{PR}^{\text{rev}}_j/d_j^{\leftarrow,\text{out}}\)
+with \(\delta=0.85\), where \(d_j^{\leftarrow,\text{out}}\) is \(j\)'s
+out-degree within the reversed graph (equivalently, its in-degree in
+\(G\)), so that recognition flows from reported followers back to the
+artists they credit. We state this reversal explicitly because it is the
+difference between ``being shaped by important artists'' and ``shaping
+important artists''.
 
 We do \emph{not} merge the three measures into an ad hoc weighted index:
 they encode different semantics, and any fixed weighting would be
-arbitrary; instead we compare their rankings, and
-\cref{subsec:q1-robustness} shows the conclusions are robust to this
-choice.
+arbitrary; instead we compare their rankings, which
+\cref{subsec:q1-robustness} shows to be robust to this choice.
 
 \Cref{tab:q1-topology} summarises the network. The graph is almost fully
 connected in the weak sense (99.9\% of artists lie in one weak component),
@@ -93,14 +88,10 @@ Statistic & Value \\
 \midrule
 Reported pairs (unique directed edges) & 42{,}770 \\
 Artists (nodes) & 5{,}603 \\
-Weakly connected components & 3 \\
-Largest weak component & 5{,}599 (99.9\%) \\
-Strongly connected components & 4{,}747 \\
-Largest strong component & 778 \\
+Largest weak component & 5{,}599 of 5{,}603 (99.9\%) \\
+Largest strong component & 778 of 4{,}747 components \\
 Artists with zero out-degree & 1{,}829 \\
 Artists with zero in-degree & 557 \\
-Edges with reversed decade order (retained) & 733 (1.7\%) \\
-Edges with same-decade endpoints & 8{,}477 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -145,9 +136,9 @@ Rank & Artist & \(K_i\) & \(d_i^{\text{out}}\) & PR\(^{\text{rev}}\) rank \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig1_global_influence.png}
+\includegraphics[width=0.72\textwidth]{fig1_global_influence.png}
 \caption{Global influence rankings. \emph{Left:} top-15 artists by outgoing
 Katz score (\(\alpha=0.10\)); bar colour encodes the artist's main genre and
 the annotation gives the raw out-degree. \emph{Right:} direct followers
@@ -190,9 +181,9 @@ Bowie peaks in the 1970s--1980s---each cohort reports the canon available
 to it. The 2010s cohort is much smaller (811 edges) and its top-10
 membership should be read with this sample-size caveat.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.58\textwidth]{fig3_cohort_heatmap.png}
+\includegraphics[width=0.5\textwidth]{fig3_cohort_heatmap.png}
 \caption{Artists repeatedly ranked in the top 10 within
 follower-start-decade cohorts. Each cell gives the artist's Katz rank inside
 the cohort of followers who began in that decade (1 = highest; white = not in
@@ -243,9 +234,9 @@ from Jazz artists to Pop/Rock artists, a cross-validation anchor we use in
 \cref{subsec:q3-inf-time}. This same subnetwork is revisited in
 \cref{sec:model-temporal} as the case study for Task~6.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{fig4_jazz_subnetwork.png}
+\includegraphics[width=0.72\textwidth]{fig4_jazz_subnetwork.png}
 \caption{The Jazz-induced subnetwork. \emph{Left:} selected ego view of the
 top-8 Jazz hubs (diamonds, inner circle) and up to three high-scoring direct
 followers each (circles, outer rays); arrow direction follows the reported
@@ -260,25 +251,20 @@ Katz score. \emph{Right:} top-12 Jazz artists by within-genre outgoing Katz
 \Cref{fig:q1-sensitivity} verifies that the reported rankings do not depend
 on analyst choices. \emph{Parameter sensitivity:} recomputing Katz over
 \(\alpha\in[0.02,\,0.25]\) (the convergence bound is 0.2767), the bulk
-ranking is stable---Spearman correlation with the baseline \(\alpha=0.10\)
-never falls below 0.975---and the top-20 overlap is maximised exactly at the
-operating point (\(20/20\) at \(\alpha=0.10\); \(16\)--\(20\) for
-\(\alpha\in[0.075,0.125]\)), declining toward the extremes of the sweep
-(\(9/20\) at \(\alpha=0.02\), \(8/20\) at \(\alpha=0.25\)). The extremes are
-semantically degenerate rather than alarming: as \(\alpha\to0\) Katz
-collapses toward raw out-degree, and as \(\alpha\) approaches the
-convergence bound indirect terms dominate, so divergence there merely
-reflects the intended behavioural differences. The choice
-\(\alpha=0.10\) sits at the peak of both curves, comfortably inside the
-stable interior. \emph{Time-filter sensitivity:} removing all 733
+ranking is stable---Spearman correlation with the baseline never falls
+below 0.975---and the top-20 overlap is maximised exactly at the operating
+point (\(20/20\) at \(\alpha=0.10\), declining to \(8\)--\(9/20\) at the
+sweep extremes, which are semantically degenerate: as \(\alpha\to0\) Katz
+collapses toward raw out-degree, and near the convergence bound indirect
+terms dominate). \emph{Time-filter sensitivity:} removing all 733
 reversed-decade-order edges changes the Katz scores only marginally
-(\(\rho=0.986\) against the primary network) and the top-20 sets are
+(\(\rho=0.986\) against the primary network) and leaves the top-20 sets
 identical (20/20 overlap). We therefore retain all reported edges in the
 primary model, as stated in \cref{subsec:net-construction}.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{fig2_sensitivity.png}
+\includegraphics[width=0.75\textwidth]{fig2_sensitivity.png}
 \caption{Robustness of the Katz ranking. \emph{Left:} sensitivity to the
 attenuation factor: Spearman correlation between the baseline ranking
 (\(\alpha=0.10\), dotted line) and rankings recomputed at other levels

@@ -15,21 +15,18 @@ flow (Model~III) and temporal dynamics (Model~V).}
 \toprule
 \multicolumn{2}{@{}l}{\emph{Network (Model~I)}} \\
 \midrule
-$G=(V,E)$ & Directed influence network; $i\to j$ means ``$i$ reported as an influence on $j$'' \\
-$N=|V|$   & Number of artists (nodes) \\
+$G=(V,E)$ & Directed influence network; $i\to j$ means ``$i$ reported as an influence on $j$'' ($|V|=5{,}603$ artists) \\
 $d_i^{\text{out}},\; d_i^{\text{in}}$ & Out-/in-degree of node $i$ \\
 $K_i$     & Outgoing Katz centrality of artist $i$ \\
 $\alpha$  & Katz attenuation factor \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Audio features (Model~II)}} \\
 \midrule
-$\mathbf{x}_i\in\mathbb{R}^{p}$ & Artist $i$'s Spotify feature vector \\
+$\mathbf{x}_i\in\mathbb{R}^{p}$ & Artist $i$'s Spotify feature vector ($p=11$ in our baseline) \\
 $\tilde{\mathbf{x}}_i$ & $z$-score standardized feature vector \\
-$p$ & Number of audio features ($p=11$ in our baseline) \\
 $d_{ij}=\|\tilde{\mathbf{x}}_i-\tilde{\mathbf{x}}_j\|_2$ & Euclidean distance (dissimilarity) \\
 $s(i,j)=1/(1+d_{ij})$ & Bounded similarity; $s^{*}(i,j)$ its matched-control excess (Model~IV) \\
 $\mathcal{G}(i)$ & Main genre label of artist $i$ \\
-$\bar{d}_{\mathrm{within}}$, $\bar{d}_{\mathrm{between}}$ & Mean within-/between-genre distances \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Genre flow / relatedness (Model~III)}} \\
 \midrule

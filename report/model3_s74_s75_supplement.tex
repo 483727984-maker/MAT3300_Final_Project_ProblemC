@@ -22,18 +22,18 @@ F_{gh} \;=\; \sum_{(i,j)\in E}\,
 \end{equation}
 the number of reported edges from genre-$g$ influencers to genre-$h$
 followers. The construction is a deterministic group-by on the cleaned
-edge table of section~4.2, so it introduces no new edge definition and no
+edge table of \cref{subsec:data-cleaning}, so it introduces no new edge definition and no
 new parameters; it is validated by the conservation identity
 $\sum_{g,h}F_{gh}=|E|=42{,}770$ and by an exact match of the
-Jazz$\to$Pop/Rock block with the subnetwork count of section~5.6
+Jazz$\to$Pop/Rock block with the subnetwork count of \cref{subsec:q1-jazz}
 ($409$ edges). Row- and column-normalized variants,
 $P_{gh}=F_{gh}\big/\sum_{h'}F_{gh'}$ and
 $Q_{gh}=F_{gh}\big/\sum_{g'}F_{g'h}$, express the \emph{export profile} of
 $g$ and the \emph{source profile} of $h$; the normalization removes the
 strong size effect of the genre labels (Pop/Rock alone carries $56\%$ of
-all edges, section~4.4) and leaves pure flow structure.
+all edges, \cref{subsec:data-audit}) and leaves pure flow structure.
 
-The time dimension follows the cohort convention of section~5.5:
+The time dimension follows the cohort convention of \cref{subsec:q1-cohorts}:
 $F_{gh}(t)$ restricts \eqref{eq:F-gh} to edges whose \emph{follower}
 started in decade $t$ (1930--2010; decades with fewer than $50$ edges are
 omitted, and 1950--2000 is the main window). Where
@@ -70,37 +70,31 @@ followers. The era of maximum cross-genre \emph{traffic} (1960s) precedes
 the era of maximum cross-genre \emph{leverage} (1950s).
 
 \paragraph{Selected flows.} Panel~(b) plots the export share $P_{gh}(t)$
-for five informative pairs (genre-decade rows with at least $20$ edges are
-shown). Three patterns stand out.
-(i)~\emph{Jazz steadily redirects its influence outward}: its export
-share toward Pop/Rock rises overall from $0.05$ (1950s cohort) to $0.35$
-(2000s cohort) while the Jazz$\to$Jazz block shrinks---jazz increasingly
-feeds mainstream genres rather than its own tradition.
-(ii)~\emph{Blues--R\&B decouples}: Blues supplied $71\%$ of everything
-the first (1930s) R\&B cohort received, but the share falls below $0.16$
-by the 1940s and to $0$--$6\%$ across the 1980s--1990s cohorts, reflecting
-the diversification of R\&B's sources as the genre broadened.
-(iii)~\emph{Electronic enters late and feeds Pop/Rock strongly}: the flow
-only appears in the 1970s (the genre itself barely exists before then) and
-immediately dominates Electronic's export profile ($0.70$ for the 1970s
-cohort, $0.50$ for the 2000s cohort).
+for five informative pairs (rows with at least $20$ edges). Three patterns
+stand out. (i)~\emph{Jazz steadily redirects its influence outward}: its
+export share toward Pop/Rock rises from $0.05$ (1950s cohort) to $0.35$
+(2000s cohort)---jazz increasingly feeds mainstream genres rather than its
+own tradition. (ii)~\emph{Blues--R\&B decouples}: Blues supplied $71\%$ of
+the first (1930s) R\&B cohort's inflow, but $0$--$6\%$ across the
+1980s--1990s cohorts as R\&B's sources diversified. (iii)~\emph{Electronic
+enters late and feeds Pop/Rock strongly}: the flow appears only from the
+1970s and immediately dominates Electronic's export profile ($0.70$ in the
+1970s cohort, $0.50$ in the 2000s cohort).
 
 \paragraph{Where similarity and influence move together or diverge.}
-Reading \cref{fig:q3-inf-time} against \cref{fig:q3-pair-time} shows that
-the two lenses agree only partially: Electronic--Pop/Rock both converges
-in sound ($\Delta s\approx+0.18$ in \cref{subsec:q3-sim-time}) and
-dominates Electronic's export profile; Jazz--Pop/Rock shows influence
-running \emph{ahead} of sound (export share $0.05\to0.35$ while the
-similarity stays flat or drifts slightly down); Blues--R\&B shows
-influence running \emph{behind} sound (sonically the closest pair of the
-whole system, $d=0.76$, yet Blues' export share fell to $0$--$6\%$).
-Sonic similarity is thus neither necessary nor sufficient for reported
-influence---the two measures answer different questions, which is why we
-keep both.
+Reading \cref{fig:q3-inf-time} against \cref{fig:q3-pair-time}, the two
+lenses agree only partially: Electronic--Pop/Rock both converges in sound
+($\Delta s\approx+0.18$) and dominates Electronic's export profile;
+Jazz--Pop/Rock shows influence running \emph{ahead} of sound (export share
+$0.05\to0.35$ while similarity stays flat); Blues--R\&B shows influence
+running \emph{behind} sound (sonically the closest pair, $d=0.76$, yet
+Blues' export share fell to $0$--$6\%$). Sonic similarity is thus neither
+necessary nor sufficient for reported influence, which is why we keep both
+measures.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.98\textwidth]{genre_influence_over_time.pdf}
+\includegraphics[width=0.85\textwidth]{genre_influence_over_time.pdf}
 \caption{Genre influence flows by follower cohort decade.
 (a)~Cross-genre share of edges $c(t)$ (red) against the same-genre share
 (grey; dotted line marks the all-network value $0.766$), and the
@@ -113,9 +107,9 @@ only for genre-decade rows with at least $20$ edges.}
 \paragraph{Robustness and significance.} The matrices retain edges whose
 labels are \texttt{Unknown} so that the conservation identity holds
 exactly; removing the $733$ time-reversed edges of Assumption~A3 changes
-the decade cross-genre shares by at most $0.023$ (section~5.7), and the
+the decade cross-genre shares by at most $0.023$ (\cref{subsec:q1-robustness}), and the
 attenuation $\alpha=0.10$ used by $c_K(t)$ is supported by the
-rank-correlation scan of section~5.7, so no conclusion moves. A
+rank-correlation scan of \cref{subsec:q1-robustness}, so no conclusion moves. A
 permutation test addresses the concern that decade-to-decade moves in
 $c_K(t)$ merely track the changing genre composition of each cohort:
 within each decade we shuffle the influencer genre labels, keeping the
@@ -142,26 +136,19 @@ distance, and every one of the strongest cross-links
 
 \emph{(i)~Sonically close and strongly cross-linked.} Pop/Rock--R\&B
 ($d=1.23$, $1{,}909$ cross edges) is the dominant corridor of the whole
-network, followed by Country--Pop/Rock ($2.06$; $1{,}160$): pairs whose
-sound is similar \emph{and} whose artists cite each other
-heavily---relatedness in both senses at once.
+network, followed by Country--Pop/Rock ($2.06$; $1{,}160$): relatedness in
+both senses at once.
 
-\emph{(ii)~Sonically close but weakly linked.} Blues--Country
-($d=0.78$ but only $16$ cross edges) and its peers (Latin--R\&B,
-Country--R\&B, Folk--Vocal) are sonic siblings that rarely cite each
-other directly. Their resemblance is plausibly a shared
-ancestry---both grew from common roots---rather than
-an active exchange documented in the data.
+\emph{(ii)~Sonically close but weakly linked.} Blues--Country ($d=0.78$,
+$16$ cross edges) and its peers (Latin--R\&B, Country--R\&B, Folk--Vocal)
+are sonic siblings that rarely cite each other directly---plausibly a
+shared ancestry rather than an active exchange documented in the data.
 
 \emph{(iii)~Sonically far yet influential---only in relative terms.} No
-distant pair clears the $200$-edge bar: at the level of raw counts,
-sonically remote genres barely interact. The share view
-($Q_{gh}$) reveals a weaker form of the regime confined to niche genres
-with thin inflows: Pop/Rock supplies $31\%$ of the (small) influence
-received by Classical ($d=5.04$), and Pop/Rock dominates the inflows of
-Avant-Garde ($30\%$, $d=7.84$) and New~Age ($19\%$, $d=5.00$). These are
-cases where one mainstream donor towers over a shallow pool, not genuine
-long-range channels.
+distant pair clears the $200$-edge bar; in share terms ($Q_{gh}$) the only
+exceptions are shallow-inflow niches dominated by one mainstream donor
+(Pop/Rock supplies $31\%$ of the small inflow of Classical, $d=5.04$,
+and dominates Avant-Garde and New~Age), not genuine long-range channels.
 
 The typology also exposes a strong \emph{hub asymmetry}: Pop/Rock
 accounts for $45\%$ of everything Electronic receives, while the reverse

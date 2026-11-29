@@ -4,31 +4,13 @@ This section addresses the second requirement of Problem~C: developing a quantit
 
 \subsection{Feature Representation}
 
-For each artist $i$, we form a feature vector $\mathbf{x}_i \in \mathbb{R}^{p}$ from \texttt{data\_by\_artist}, using the Spotify audio attributes
-\[
-\begin{aligned}
-\{\,&\text{danceability},\ \text{energy},\ \text{valence},\ \text{tempo},\ \text{loudness},\\
-&\text{acousticness},\ \text{instrumentalness},\ \text{liveness},\ \text{speechiness},\ \text{duration\_ms},\ \text{popularity}\,\}.
-\end{aligned}
-\]
-Genre labels are attached by joining on \texttt{artist\_id} with \texttt{influence\_data}. The within-/between-genre test keeps only artists that have a genre label (here $n=5599$ after dropping missing/Unknown labels).
+For each artist $i$, we form the feature vector $\mathbf{x}_i \in \mathbb{R}^{p}$ from \texttt{data\_by\_artist}, using the eleven Spotify audio attributes listed in \cref{subsec:data-cleaning} ($p=11$). Genre labels are attached by joining on \texttt{artist\_id} with \texttt{influence\_data}. The within-/between-genre test keeps only artists that have a genre label (here $n=5599$ after dropping missing/Unknown labels).
 
-Because these coordinates have incompatible scales (e.g., tempo versus danceability in $[0,1]$), we apply column-wise $z$-score standardization before any distance computation:
-\[
-\tilde{x}_{ik} = \frac{x_{ik}-\mu_k}{\sigma_k},\qquad k=1,\dots,p.
-\]
-All distances below are computed in this standardized space.
+Because these coordinates have incompatible scales (e.g., tempo versus danceability in $[0,1]$), we apply column-wise $z$-score standardization, $\tilde{x}_{ik} = (x_{ik}-\mu_k)/\sigma_k$, before any distance computation; all distances below are computed in this standardized space.
 
 \subsection{Baseline Measure: Euclidean Distance}
 
-As the primary similarity model, we measure stylistic discrepancy by Euclidean distance. For artists $i$ and $j$,
-\[
-d_{ij} = \bigl\|\tilde{\mathbf{x}}_i - \tilde{\mathbf{x}}_j\bigr\|_2 = \sqrt{\sum_{k=1}^{p}(\tilde{x}_{ik}-\tilde{x}_{jk})^2}.
-\]
-Smaller $d_{ij}$ means greater musical similarity. When a bounded score is useful for visualization, we may use $s_{ij}=1/(1+d_{ij})$; the formal within-/between comparison is performed on distances.
-
-\paragraph{Why Euclidean distance.}
-After standardization, Euclidean distance has a clear geometric reading (``closer points sound more alike''), is easy to reproduce in code, and maps directly onto the within-versus-between question. We emphasize that this is a \emph{distance}, not a correlation coefficient.
+As the primary similarity model, we measure stylistic discrepancy by Euclidean distance, $d_{ij} = \|\tilde{\mathbf{x}}_i - \tilde{\mathbf{x}}_j\|_2$: smaller $d_{ij}$ means greater musical similarity. When a bounded score is useful for visualization, we may use $s_{ij}=1/(1+d_{ij})$; the formal within-/between comparison is performed on distances. After standardization, Euclidean distance has a clear geometric reading (``closer points sound more alike'') and maps directly onto the within-versus-between question; it is a \emph{distance}, not a correlation coefficient.
 
 \subsection{Within-Genre versus Between-Genre Test and PCA Robustness}
 
@@ -42,17 +24,8 @@ Let $\mathcal{G}(i)$ denote the main genre of artist $i$. Define the average wit
 \]
 where $W$ collects same-genre pairs and $B$ collects cross-genre pairs (pairs are randomly subsampled for computational tractability; seed fixed for reproducibility).
 
-\textbf{Hypothesis.} If the feature geometry aligns with the provided genre taxonomy, we expect
-\[
-\bar{d}_{\mathrm{within}} < \bar{d}_{\mathrm{between}}.
-\]
-Empirically, under the standardized Euclidean baseline we obtain
-\[
-\bar{d}_{\mathrm{within}} \approx 3.73
-\quad < \quad
-\bar{d}_{\mathrm{between}} \approx 4.55.
-\]
-Thus the inequality holds globally. Large heterogeneous labels such as Pop/Rock may still show weaker within-genre cohesion than smaller, tighter genres.
+\textbf{Hypothesis.} If the feature geometry aligns with the provided genre taxonomy, we expect $\bar{d}_{\mathrm{within}} < \bar{d}_{\mathrm{between}}$. Empirically, under the standardized Euclidean baseline we obtain $\bar{d}_{\mathrm{within}} \approx 3.73 < \bar{d}_{\mathrm{between}} \approx 4.55$:
+the inequality holds globally, although large heterogeneous labels such as Pop/Rock may still show weaker within-genre cohesion than smaller, tighter genres.
 
 To visualize genre neighbourhoods we plot pairwise Euclidean distances between genre centroids in the same $z$-scored space (\cref{fig:genre-heatmaps}). The left panel uses equal-weight means (Model~II); the right panel uses the Katz-weighted centroids \(\mathbf{c}_g\) of Model~III, so the two panels are directly comparable. The diagonal is zero by construction; brighter cells indicate nearer genres (e.g., Latin--R\&B, Country--Latin), while Comedy/Spoken is far from most musical genres.
 
@@ -78,13 +51,7 @@ To visualize genre neighbourhoods we plot pairwise Euclidean distances between g
 \paragraph{Robustness: PCA then Euclidean distance.}
 Audio features are correlated (e.g., energy and loudness), so Euclidean distance in the full standardized space can overweight redundant directions. As a second specification we: (i)~standardize; (ii)~apply PCA retaining enough components to explain at least $80\%$ of variance (here $r=6$, explaining about $82.5\%$); (iii)~recompute Euclidean distances in the score space; (iv)~repeat the within-/between comparison.
 
-Under PCA$\to$Euclidean we again find
-\[
-\bar{d}_{\mathrm{within}} \approx 3.28
-\quad < \quad
-\bar{d}_{\mathrm{between}} \approx 4.10,
-\]
-so the qualitative conclusion is unchanged. In sum, musical similarity is
+Under PCA$\to$Euclidean we again find $\bar{d}_{\mathrm{within}} \approx 3.28 < \bar{d}_{\mathrm{between}} \approx 4.10$, so the qualitative conclusion is unchanged. In sum, musical similarity is
 operationalized by standardized Euclidean distance with the PCA
 re-specification as a robustness check, both specifications satisfy
 $\bar{d}_{\mathrm{within}}<\bar{d}_{\mathrm{between}}$, and genres are

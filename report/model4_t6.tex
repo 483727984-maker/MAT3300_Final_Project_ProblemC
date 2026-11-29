@@ -12,12 +12,12 @@ catalogue, but which jazz artists moved, and whether their followers moved with 
 \paragraph{A release-year timeline.}
 We use the same 42,770 edges as Model~I under Assumption~A3, including the 733 time-order
 reversals. 406 artists carry the Jazz label; 384 of them form the both-endpoints-jazz
-subnetwork of \cref{subsec:q1-jazz}. The Spotify files contain 8,000 jazz songs by
-404 of these artists; 285 artists have at least three songs and can be given
-a stable feature vector. Three clocks are kept separate: a song's release year \(y\), an artist's
-active-start decade \(t_i\), and a follower's active-start decade (the cohort clock of
-\cref{subsec:q1-cohorts}). The first describes the genre's sound, the second places an artist's
-generation, and the third is used to validate transmission.
+subnetwork of \cref{subsec:q1-jazz}, and the Spotify files provide 8,000 jazz songs by
+404 of these artists, of which 285 have at least three songs and a stable feature
+vector. Three clocks are kept separate: a song's release year \(y\) (the genre's
+sound), an artist's active-start decade \(t_i\) (the generation), and a follower's
+active-start decade (the cohort clock of \cref{subsec:q1-cohorts}, used to validate
+transmission).
 
 Model~II represents an artist by eleven Spotify coordinates (\cref{sec:model-similarity}); we use
 its nine \emph{sound} coordinates, dropping \texttt{liveness} (it sets apart a 589-song
@@ -44,22 +44,21 @@ the 1980s--2000s recover part way towards an acoustic sound (0.55, 0.60,
 
 \paragraph{Four jazz-specific episodes.}
 The speed \(\|\mathbf{x}_J(y+2)-\mathbf{x}_J(y-2)\|\) has four well-separated local maxima, at
-1949, 1954, 1969 and 1980 (\cref{fig:t6-episodes}). Their feature decompositions separate a stylistic break, a
-format change, an electric turn and a crossover reversal:
-\begin{itemize}[leftmargin=1.2em,itemsep=0.15em]
-\item 1949: duration $-1.28$, loudness $-1.07$, energy $-1.00$ --- the small-group bebop break with swing;
-\item 1954: duration $+1.58$, instrumentalness $-0.43$, valence $-0.18$ --- consistent with the LP replacing the 78-rpm single;
-\item 1969: duration $+0.76$, energy $+0.56$, acousticness $-0.55$ --- fusion and electric instruments;
-\item 1980: speechiness $+0.59$, loudness $-0.51$, valence $-0.51$ --- crossover, smooth jazz and the start of the acoustic revival.
-\end{itemize}
+1949, 1954, 1969 and 1980 (\cref{fig:t6-episodes}), whose feature decompositions separate a
+stylistic break, a format change, an electric turn and a crossover reversal: 1949 shows
+duration $-1.28$, loudness $-1.07$, energy $-1.00$ (the small-group bebop break with swing);
+1954 shows duration $+1.58$ with falling instrumentalness (the LP replacing the 78-rpm
+single); 1969 shows duration $+0.76$, energy $+0.56$, acousticness $-0.55$ (fusion and
+electric instruments); and 1980 shows speechiness $+0.59$ with falling loudness and valence
+(crossover, smooth jazz and the start of the acoustic revival).
 The 1969 episode is the jazz face of T5's strong 1970s window (\cref{fig:t5-dual}), and the 1954
 format shift corresponds to T5's network-only weak 1950s window. T5 reaches the 1970s through
 liveness (a production shift); the jazz-only space reaches it through acousticness, energy and
 duration (a style shift). The two readings are complementary.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{fig_t6_episodes.pdf}
+\includegraphics[width=0.68\textwidth]{fig_t6_episodes.pdf}
 \caption{Four jazz-specific episodes. (a) Speed of the jazz centroid; shaded bands mark the
 episodes. (b) Change in each feature around each episode, $\mathbf{x}_J(y+2)-\mathbf{x}_J(y-2)$ in
 \(z\)-units.}

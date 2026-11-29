@@ -120,18 +120,16 @@ highly contagious characteristics.}
 \end{table}
 
 \paragraph{Directional regression.}
-Magnitude contagion does not imply \emph{directional} tracking. Fitting
+Magnitude contagion does not imply \emph{directional} tracking: fitting
 $x_j^{f}=\beta_f x_i^{f}+\text{FE}+\varepsilon$ on the edges
-(\cref{tab:q4-features}, column~4), only \texttt{danceability}
-($\beta=0.272$ versus $0.000$ on controls) and \texttt{valence}
-($0.119$) show a clear ``influencer high $\Rightarrow$ follower high''
-pull, while \texttt{energy}---strongly contagious in magnitude---has
-$\beta\approx-0.03$. The divergence between $a_f$ and $\beta_f$ has a
-natural reading: the average follower reports ${\sim}7.6$ influencers,
-so a follower's coordinate is a mixture of many sources; edges then show
-compressed \emph{distances} without linear \emph{tracking}. Magnitude
-contagion and directional contagion are different phenomena, and only
-danceability and valence pass both tests.
+(\cref{tab:q4-features}, column~4), only danceability ($\beta=0.272$
+versus $0.000$ on controls) and valence ($0.119$) show a clear ``influencer
+high $\Rightarrow$ follower high'' pull, while energy---strongly
+contagious in magnitude---has $\beta\approx-0.03$. Because a follower
+reports ${\sim}7.6$ influencers on average, edges show compressed
+\emph{distances} without linear \emph{tracking}: magnitude and directional
+contagion are different phenomena, and only danceability and valence pass
+both tests.
 
 \subsection{Influence Strength versus Acoustic Trace}\label{subsec:q4-dose}
 
@@ -145,9 +143,9 @@ $\rho=-0.032$, $p<10^{-10}$ over edges). Highly influential artists are cited \e
 status component of influence---whereas weaker influencers are cited
 precisely because their sound is imitated.
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{dose_response_excess.pdf}
+\includegraphics[width=0.72\textwidth]{dose_response_excess.pdf}
 \caption{(a)~Mean excess similarity by influencer Katz quintile: the
 acoustic trace \emph{weakens} for the most influential artists.
 (b)~Mean excess similarity by follower active-start decade: the trace
@@ -172,7 +170,7 @@ axis) and the cleaned edge table of section~4, including the $733$
 time-reversed edges (A3); excluding them changes no conclusion because
 the control construction does not depend on edge direction. The
 \texttt{popularity} coordinate is retained for comparability with
-Model~II, but its known within-year drift (section~5) makes its excess
+Model~II, but its known within-year drift (\cref{sec:model-similarity}) makes its excess
 ($0.049$) hard to interpret, and it is excluded from the contagion
 ranking. Raising the control count from $K=10$ to $K=25$ on a random
 $4{,}000$-edge subsample changes $\bar{s}^{*}$ by $0.0004$. Two limitations bound the claims:

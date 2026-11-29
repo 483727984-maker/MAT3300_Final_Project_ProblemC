@@ -216,41 +216,35 @@ four interlocking models plus a temporal synthesis:
 \end{itemize}
 
 Each model inherits the cleaned data of \cref{sec:data} and feeds the
-next: Model~II supplies the distances that Model~III correlates with
-genre flows, and Model~IV matches its controls inside Model~II's space.
-All models share one time axis---the follower's active-start decade
+next, and all share one time axis---the follower's active-start decade
 (Assumption~A2)---so their results are directly comparable.
 
 \section{Assumptions and Justifications}\label{sec:assumptions}
 \begin{enumerate}[label=\textbf{A\arabic*.},leftmargin=2.2em]
   \item \label{assump:weight}
-  \textbf{Edge existence, not strength.} Each record in the influence data
-  states that one artist reported another as an influence; it carries no
-  information about \emph{how strong} that influence was. In Model~I we
-  therefore assign every reported pair a uniform weight \(w_{ij}=1\). Any
-  strength information must be constructed from other evidence; we do so in
-  Model~II, where feature-based quantities are attached to edges.
+  \textbf{Edge existence, not strength.} Each record only states that one
+  artist reported another as an influence, with no strength information;
+  in Model~I every reported pair therefore gets uniform weight
+  \(w_{ij}=1\), and strength is constructed from feature evidence in
+  Model~II.
   \item \label{assump:decade}
-  \textbf{Active-start decade is an artist attribute.} The field
-  \texttt{active\_start} is recorded at decade granularity and describes when
-  an artist \emph{began} performing. It is not the date at which any
-  particular influence occurred, and influence may act years after the
-  follower's debut. We therefore use decades only for grouping (cohorts,
-  era comparisons) and make no causal timing claims from them.
+  \textbf{Active-start decade is an artist attribute.} \texttt{active\_start}
+  records at decade granularity when an artist \emph{began} performing, not
+  when any particular influence occurred; we therefore use decades only for
+  grouping (cohorts, era comparisons) and make no causal timing claims
+  from them.
   \item \label{assump:reverse}
-  \textbf{Time-order reversals are record noise.} A small fraction of edges
-  (733 of 42{,}770, 1.7\%) connect an influencer whose active-start decade is
-  \emph{later} than the follower's. Because decades are coarse and
-  same-generation artists routinely credit each other, we interpret these as
-  record imprecision or mutual influence rather than impossible relations,
-  and retain them in the primary network; \cref{subsec:q1-robustness}
-  quantifies their effect.
+  \textbf{Time-order reversals are record noise.} In 733 edges (1.7\%) the
+  influencer's active-start decade is \emph{later} than the follower's;
+  since decades are coarse and same-generation artists routinely credit
+  each other, we retain them in the primary network as record imprecision
+  or mutual influence, with their effect quantified in
+  \cref{subsec:q1-robustness}.
   \item \label{assump:genre}
-  \textbf{One main genre per artist.} Each artist carries a single
-  \texttt{main\_genre} label (AllMusic macro-genres). The label is coarse ---
-  e.g.\ ``Pop/Rock'' spans many sub-styles --- so all genre-level statements
-  refer to these macro-categories, and we revisit the labelling granularity
-  when interpreting genre-based results.
+  \textbf{One main genre per artist.} Each artist carries a single coarse
+  \texttt{main\_genre} label (AllMusic macro-genres; e.g.\ ``Pop/Rock''
+  spans many sub-styles), so all genre-level statements refer to these
+  macro-categories.
 \end{enumerate}
 
 \input{sec_notation}
@@ -278,13 +272,13 @@ key outcomes. Three remarks. First, the headline rankings and shares are
 \emph{parameter-insensitive}: Katz rankings are stable over the entire
 admissible attenuation range, and the matched-control result moves by
 $0.0004$ when the control count is tripled. Second, the two
-\emph{specification} alternatives we ran---PCA-scored distances for
-Model~II and a Foote-style novelty window for Model~V---reproduce every
-qualitative conclusion. Third, the checks that \emph{could} have broken a
-result did not: shuffling genre labels destroys the cross-genre pattern
-at $z$ between $-10$ and $-91$, the Mantel association survives
-$5{,}000$ permutations, and excluding the $733$ time-reversed edges moves
-no reported number by more than $0.023$.
+\emph{specification} alternatives---PCA-scored distances for Model~II and
+a Foote-style novelty window for Model~V---reproduce every qualitative
+conclusion. Third, the checks that \emph{could} have broken a result did
+not: shuffling genre labels destroys the cross-genre pattern ($z=-10$ to
+$-91$), the Mantel association survives $5{,}000$ permutations, and
+excluding the $733$ time-reversed edges moves no reported number by more
+than $0.023$.
 
 \begin{table}[htbp]
 \centering\small
@@ -355,17 +349,15 @@ V (\cref{sec:model-temporal})
 \emph{T1--T2:} influence is ranked by Katz centrality (led by Chuck
 Berry), with direct and multi-step views agreeing in bulk ($\rho=0.953$)
 and diverging at the top. \emph{T3:} genres are acoustically distinct;
-reported influence rises to a 1960s cross-genre peak, decays with sonic
-distance, and its typology exposes hub dominance rather than exchange.
-\emph{T4:} the similarity data support the reported influence network
-($\bar s^{*}=0.0354$); \emph{style} characteristics are contagious,
-\emph{structural} ones are not, and only danceability and valence track
-directionally. \emph{T5--T6:} the 1970s is the only dual-channel
-revolution; jazz reproduces the same roles in miniature (catalysts,
-bridges, guardians). \emph{T7:} the internet era deepened genre silos
-(cross-genre share $0.27\to0.19$), widened the temporal reach of influence
-($1.1\to2.5$ decades) while narrowing its stylistic sources, and left the
-acoustic trace of influence positive but slightly weaker.
+influence rises to a 1960s cross-genre peak, decays with sonic distance,
+and exposes hub dominance rather than exchange. \emph{T4:} the similarity
+data support the reported network ($\bar s^{*}=0.0354$); \emph{style}
+characteristics are contagious, \emph{structural} ones are not.
+\emph{T5--T6:} the 1970s is the only dual-channel revolution; jazz
+reproduces the same roles in miniature. \emph{T7:} the internet era
+deepened genre silos ($0.27\to0.19$), widened the temporal reach of
+influence ($1.1\to2.5$ decades) while narrowing its stylistic sources, and
+left the acoustic trace positive but slightly weaker.
 
 %------------------------------------------------------------------------------
 % 4. ONE-PAGE DOCUMENT TO THE ICM SOCIETY — must fit on ONE page.
