@@ -1,0 +1,306 @@
+% ==============================================================================
+% MAT3300 Final Project — Presentation slides (Beamer, 16:9, 10 pages)
+% Companion to report/main_overleaf.tex. All numbers match the report.
+% Compile: latexmk -pdf slides_main.tex
+% ==============================================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---- clean custom look -------------------------------------------------------
+\definecolor{accent}{RGB}{20,45,95}      % deep blue
+\definecolor{accent2}{RGB}{160,35,30}    % dark red for key numbers
+\definecolor{softgrey}{RGB}{240,242,246}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{bg=accent,fg=white}
+\setbeamercolor{title}{fg=accent}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{bg=softgrey}
+\setbeamercolor{itemize item}{fg=accent}
+\setbeamercolor{itemize subitem}{fg=accent}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{footline}{%
+  \hfill{\scriptsize\color{accent}MAT3300 $\cdot$ Problem C\quad
+  \insertframenumber/\inserttotalframenumber}\hspace*{2ex}\vskip1.2ex}
+
+\newcommand{\key}[1]{{\color{accent2}\bfseries #1}}
+\newcommand{\ks}[1]{{\color{accent2}#1}}
+
+\title{Measuring Musical Influence}
+\subtitle{A Directed-Network Approach to the Evolution of Music}
+\author{Li Peixuan (123090276) \and Qian Chenghao (123090452) \and Yu Zihan (123090773)}
+\institute{MAT3300 Mathematical Modeling $\cdot$ CUHK-Shenzhen $\cdot$ 2021 ICM-D / Problem C}
+\date{November 2026}
+
+\begin{document}
+
+% ============================== 1. COVER =====================================
+\begin{frame}[plain]
+  \titlepage
+  \vskip -1.5em
+  \begin{center}
+  \small\itshape One question: does \textbf{reported} influence leave an audible
+  footprint in the music itself --- and how did the internet change it?
+  \end{center}
+\end{frame}
+
+% ============================== 2. STORYLINE =================================
+\begin{frame}{The storyline in one slide}
+  \begin{center}
+  \begin{tikzpicture}[node distance=2.5mm,
+      box/.style={draw=accent,fill=softgrey,rounded corners=2pt,text width=19mm,inner sep=2pt,
+                  minimum height=14mm,align=center,font=\tiny},
+      lab/.style={font=\tiny\bfseries,color=accent,align=center}]
+    \node[box] (d) {\textbf{Data}\\42{,}770 edges\\5{,}603 artists\\+ 11 features};
+    \node[box,right=of d] (m1) {\textbf{Model I}\\directed network\\who influences whom};
+    \node[box,right=of m1] (m2) {\textbf{Model II}\\feature space\\are genres real?};
+    \node[box,right=of m2] (m3) {\textbf{Model III}\\genre aggregation\\how flows change};
+    \node[box,right=of m3] (m4) {\textbf{Model IV}\\matched controls\\is influence audible?};
+    \node[box,right=of m4] (m5) {\textbf{Model V}\\dual channel + eras\\T5--T7};
+    \draw[-{Latex},thick,accent] (d) -- (m1);
+    \draw[-{Latex},thick,accent] (m1) -- (m2);
+    \draw[-{Latex},thick,accent] (m2) -- (m3);
+    \draw[-{Latex},thick,accent] (m3) -- (m4);
+    \draw[-{Latex},thick,accent] (m4) -- (m5);
+    \node[below=1mm of d,lab]{Q1--T1};
+    \node[below=1mm of m2,lab]{Q2};
+    \node[below=1mm of m3,lab]{Q3};
+    \node[below=1mm of m4,lab]{Q4};
+    \node[below=1mm of m5,lab]{Q5--Q7};
+  \end{tikzpicture}
+  \end{center}
+  \smallskip
+  \small
+  \begin{itemize}
+    \item \textbf{One thread:} each model inherits the previous one's output ---
+          the same cleaned network, the same follower-start-decade clock (A2),
+          so every result is mutually comparable.
+    \item \textbf{The chain of answers:} Katz ranks influencers by
+          \emph{propagated} reach (Chuck Berry \ks{$>$} Beatles) $\;\to\;$ genres
+          are real acoustic categories ($3.73<4.55$) but similarity is not
+          influence $\;\to\;$ cross-genre flow peaked in the 1960s and slid into
+          silos $\;\to\;$ matched controls confirm an acoustic trace
+          ($\bar s^{*}=\ks{0.0354}$) $\;\to\;$ the only dual-channel revolution is
+          the \ks{1970s}; the internet era \emph{deepened} silos.
+    \item \textbf{Every claim is stress-tested} (attenuation scans, permutation
+          tests, control variation) --- summary on the last slide.
+  \end{itemize}
+\end{frame}
+
+% ============================== 3. Q1 ========================================
+\begin{frame}{Q1: Who influences whom? Multi-step reach, not raw popularity}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \item \textbf{Edge:} influencer $\to$ follower, $w_{ij}=1$ (A1)
+        \item \textbf{Score:} outgoing Katz
+              $K_i=[(I-\alpha A)^{-1}\mathbf 1]_i$, $\alpha=0.10$
+        \item \textbf{Check:} reverse PageRank as comparison measure
+      \end{enumerate}
+      \begin{block}{Result}
+        Direct and multi-step views agree in bulk (Spearman $\rho=0.953$) but
+        \textbf{diverge at the top}: Chuck Berry (\ks{159} direct followers)
+        outranks The Beatles (\ks{615}) --- his followers became transmission
+        hubs. Robust: $\rho\ge0.975$ over $\alpha\in[0.02,0.25]$; the 733
+        time-reversed edges ($1.7\%$) change nothing ($\rho=0.986$).
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{fig1_global_influence.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================== 4. Q2 ========================================
+\begin{frame}{Q2: Do artists in the same genre sound closer? Yes --- but similarity $\neq$ influence}
+  \small
+  \begin{itemize}
+    \item \textbf{Measure:} 11 Spotify features, column-wise $z$-score,
+          Euclidean distance $d_{ij}=\|\tilde{\mathbf x}_i-\tilde{\mathbf x}_j\|_2$
+          ($n=5{,}599$ artists with genre labels).
+  \end{itemize}
+  \begin{center}
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    Specification & $\bar d_{\text{within}}$ & $\bar d_{\text{between}}$ \\
+    \midrule
+    Full $z$-space            & \ks{3.73} & 4.55 \\
+    PCA ($r=6$, $82.5\%$ var) & \ks{3.28} & 4.10 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item Genres are \textbf{real acoustic categories} --- the inequality holds
+          under both specifications.
+    \item \alert{But a small $d_{ij}$ does not imply a declared edge:} most
+          acoustic resemblance is \emph{homophily}. Whether the reported edges
+          carry \emph{excess} similarity is exactly the matched-control test of
+          Model IV (Q4).
+  \end{itemize}
+\end{frame}
+
+% ============================== 5. Q3 ========================================
+\begin{frame}{Q3: How do genre flows change over time? Peak, then silos}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}
+        \item Aggregating Model I over the genre partition gives
+              $F_{gh}(t)$ --- no new edge definition, conservation
+              $\sum F_{gh}=|E|$ holds exactly.
+        \item \textbf{Cross-genre share:} rises to \ks{0.37} (1960s cohort;
+              Katz-weighted \ks{0.53} already in the 1950s), then settles at
+              \ks{0.18} --- later generations drew an increasingly
+              within-genre diet.
+        \item \textbf{Influence decays with sonic distance:} Mantel
+              $r=-0.41$, $p=0.0008$.
+        \item \textbf{Hub asymmetry:} Pop/Rock supplies \ks{45\%} of
+              Electronic's inflow; the reverse is \ks{1.1\%} --- donation, not
+              exchange.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{genre_influence_over_time.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================== 6. Q4 ========================================
+\begin{frame}{Q4: Does influence leave an acoustic trace? Yes --- modest but extremely consistent}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Design:} each reported edge vs.\ $K{=}10$ controls matched on
+      genre \emph{and} start decade; excess
+      $s^{*}=s(i,j)-\overline{s(i,j')}$.
+      \begin{block}{Result}
+        $\bar s^{*}=\ks{0.0354}$, CI $[0.0347,0.0360]$, $70.1\%$ positive,
+        $p<10^{-15}$ $\Rightarrow$ the similarity data \textbf{do support} the
+        reported network. \emph{Style} characteristics (acousticness, valence,
+        energy, danceability; excess $\approx0.15$) are an order of magnitude
+        more contagious than \emph{structural} ones ($\approx0.03$); only
+        danceability and valence also track \emph{directionally}.
+      \end{block}
+      \textbf{Twist:} the trace \emph{weakens} for the most influential
+      artists ($0.040\to0.028$ top Katz quintile) --- a status component of
+      citation.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{dose_response_excess.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================== 7. Q5 ========================================
+\begin{frame}{Q5: What counts as a musical revolution? Only the 1970s fires both channels}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{Dual channel:}
+      \begin{itemize}
+        \item \emph{Sonic:} yearly leap $E(t)$, local rolling $z\ge2$, $t\ge1948$;
+        \item \emph{Network:} restructuring $N(t)$ from $\Delta c_{\text{cross}}$,
+              $\Delta c_K$, Katz-mass turnover.
+      \end{itemize}
+      \begin{block}{Labels}
+        \textbf{Strong} (both channels): \ks{1970s only} --- drivers
+        \texttt{liveness} $\to$ \texttt{duration} $\to$ \texttt{tempo}
+        (a production shift), while cross-genre share collapses
+        $0.36\to0.18$.\\
+        \textbf{Weak} (network only): 1950s --- rock \& roll rewiring louder in
+        $F(t)$ than in yearly mean features.
+      \end{block}
+      Revolutionaries: Berry, Little Richard, James Brown (1950s); Dylan,
+      Stones, Hendrix (1970s).
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \includegraphics[width=\textwidth,height=0.78\textheight,keepaspectratio]{fig_t5_dual_channel_revolutions.pdf}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================== 8. Q6 ========================================
+\begin{frame}{Q6: Who drives change inside jazz? Four roles on the same subnetwork}
+  \scriptsize
+  Jazz subnetwork (384 artists, 1{,}769 edges) from Q1; transmission test:
+  follower alignment $0.164$ vs.\ permutation null $0.024\pm0.030$
+  ($p<0.001$) --- influence is visible as movement \emph{towards} the
+  influencer's deviation. Ranking $S_i=z(A_i)+z(H_i^{*})$:
+  \medskip
+  \begin{center}
+  \scriptsize
+  \begin{tabular}{@{}p{1.5cm}p{2.7cm}p{5.7cm}p{2.6cm}@{}}
+    \toprule
+    Role & Signature & Names & Reading \\
+    \midrule
+    \textbf{Canon}     & high $K$, low $A$/$H^{*}$ & Parker, Lester Young, Miles Davis & define the centre \\
+    \textbf{Catalysts} & high $A$ \emph{and} $H^{*}$ & Brubeck ($+0.61$/$+0.62$), Farlow ($+0.92$), Duke & move the centre \\
+    \textbf{Prophets}  & high $A$, low $H^{*}$ & Hancock ($+0.76$/$-0.16$), Duke Jordan & ahead, not copied \\
+    \textbf{Bridges}   & many non-jazz followers & Miles Davis (77), Nat Cole (52), Coltrane (52) & export the idiom \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \smallskip
+  Episodes at 1949 (bebop break), 1954 (LP), 1969 (electric/fusion), 1980
+  (crossover) mirror Q5's windows --- 1969 is jazz's face of the strong 1970s.
+\end{frame}
+
+% ============================== 9. Q7 ========================================
+\begin{frame}{Q7: Did the internet change influence? Deeper past, narrower sourcing}
+  Re-slicing the \emph{same} measures by follower era (pre 1930s--80s /
+  transition 1990s / post 2000s--10s) --- no new model:
+  \begin{center}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    & Pre & Transition & Post \\
+    \midrule
+    Cross-genre share $c$        & $0.269$ & $0.180$ & $\ks{0.188}$ \ ($\chi^2=175$, $p<10^{-39}$) \\
+    Influencer lead (decades)    & $1.12$  & $1.84$  & $\ks{2.53}$ \\
+    Genre diversity per follower & $1.93$  & $1.70$  & $\ks{1.61}$ \\
+    Excess $\bar s^{*}$          & $0.0351$& $0.0382$& $\ks{0.0319}$ \ ($p=0.0009$) \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{block}{Takeaway}
+    Connectivity alone does not force convergence: richer access widens
+    \emph{whom} followers cite (deeper past) while narrowing \emph{what} they
+    absorb (fewer genres, weaker acoustic imprint, slower $E(t)$
+    $1.93\to0.72$). Recommendation systems belong inside the influence
+    mechanism, not outside it.
+  \end{block}
+\end{frame}
+
+% ============================== 10. CONCLUSION ===============================
+\begin{frame}{Conclusion, validation and limitations}
+  \textbf{One network, one clock, one thread.}
+  \begin{itemize}
+    \item \textbf{T1--T2} Katz ranks propagated reach; \textbf{T3} genres are
+          real but flow peaked mid-century; \textbf{T4} the trace is real
+          ($\bar s^{*}=0.0354$) and style-specific; \textbf{T5--T6} only the
+          1970s is a dual-channel revolution, jazz reproduces the roles in
+          miniature; \textbf{T7} the internet deepened silos.
+  \end{itemize}
+  \medskip
+  \begin{block}{Validation --- every headline number is stress-tested}
+    Katz stable over all admissible $\alpha$ ($\rho\ge0.975$); genre-label
+    permutation destroys the cross-genre pattern ($z\le-10$, below $-45$ after
+    the 1980s); Mantel survives 5{,}000 permutations; tripling controls moves
+    $\bar s^{*}$ by $0.0004$; excluding reversed edges moves nothing by more
+    than $0.023$.
+  \end{block}
+  \textbf{Limitations.} One acoustic snapshot per artist (consistency, not
+  before/after proof); edges are self-declared (status contamination --- the
+  negative dose--response is its fingerprint); one coarse genre label per
+  artist.
+\end{frame}
+
+\end{document}
