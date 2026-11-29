@@ -98,7 +98,7 @@
 \begin{frame}{Q1: Who influences whom? Multi-step reach, not raw popularity}
   \small
   \begin{columns}[T]
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.38\textwidth}
       \begin{enumerate}
         \item \textbf{Edge:} influencer $\to$ follower, $w_{ij}=1$ (A1)
         \item \textbf{Score:} outgoing Katz
@@ -106,19 +106,18 @@
         \item \textbf{Check:} reverse PageRank as comparison measure
       \end{enumerate}
     \end{column}
-    \begin{column}{0.52\textwidth}
-      \begin{block}{Result}
-        Direct and multi-step views agree in bulk (Spearman $\rho=0.953$) but
-        \textbf{diverge at the top}: Chuck Berry (\ks{159} direct followers)
-        outranks The Beatles (\ks{615}) --- his followers became transmission
-        hubs. Robust to $\alpha\in[0.02,0.25]$ ($\rho\ge0.975$) and to the 733
-        time-reversed edges ($\rho=0.986$).
-      \end{block}
+    \begin{column}{0.58\textwidth}
+      \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{fig1_global_influence.png}
     \end{column}
   \end{columns}
-  \begin{center}
-    \includegraphics[width=0.82\textwidth,height=0.35\textheight,keepaspectratio]{fig1_global_influence.png}
-  \end{center}
+  \medskip
+  \begin{block}{Result}
+    Direct and multi-step views agree in bulk (Spearman $\rho=0.953$) but
+    \textbf{diverge at the top}: Chuck Berry (\ks{159} direct followers)
+    outranks The Beatles (\ks{615}) --- his followers became transmission
+    hubs. Robust to $\alpha\in[0.02,0.25]$ ($\rho\ge0.975$) and to the 733
+    time-reversed edges ($\rho=0.986$).
+  \end{block}
 \end{frame}
 
 % ============================== 4. Q2 ========================================
@@ -158,12 +157,12 @@
     \begin{column}{0.48\textwidth}
       \begin{itemize}
         \item Aggregating Model I over the genre partition gives
-              $F_{gh}(t)$ --- no new edge definition, conservation
-              $\sum F_{gh}=|E|$ holds exactly.
+              $F_{gh}(t)$ --- conservation $\sum F_{gh}=|E|$ holds exactly.
         \item \textbf{Cross-genre share:} rises to \ks{0.37} (1960s cohort;
               Katz-weighted \ks{0.53} already in the 1950s), then settles at
-              \ks{0.18} --- later generations drew an increasingly
-              within-genre diet.
+              \ks{0.18}.
+        \item \textbf{Jazz redirects outward:} Jazz$\to$Pop/Rock export share
+              $0.05$ (1950s) $\to$ \ks{0.35} (2000s); Jazz$\to$Jazz shrinks.
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -171,13 +170,16 @@
         \item \textbf{Influence decays with sonic distance:} Mantel
               $r=-0.41$, $p=0.0008$.
         \item \textbf{Hub asymmetry:} Pop/Rock supplies \ks{45\%} of
-              Electronic's inflow; the reverse is \ks{1.1\%} --- donation, not
+              Electronic's inflow; reverse only \ks{1.1\%} --- donation, not
               exchange.
+        \item \textbf{Flow typology:} close pairs can be weakly linked
+              (Blues--Country, 16 edges); distant flows are donor-dominated
+              (Pop/Rock gives \ks{31\%} of Classical's inflow).
       \end{itemize}
     \end{column}
   \end{columns}
   \begin{center}
-    \includegraphics[width=0.78\textwidth,height=0.38\textheight,keepaspectratio]{genre_influence_over_time.pdf}
+    \includegraphics[width=0.72\textwidth,height=0.34\textheight,keepaspectratio]{genre_influence_over_time.pdf}
   \end{center}
 \end{frame}
 
@@ -185,36 +187,39 @@
 \begin{frame}{Q4: Does influence leave an acoustic trace? Yes --- modest but extremely consistent}
   \footnotesize
   \begin{columns}[T]
-    \begin{column}{0.44\textwidth}
+    \begin{column}{0.40\textwidth}
       \textbf{Design:} each reported edge vs.\ $K{=}10$ controls matched on
       genre \emph{and} start decade; excess
       $s^{*}=s(i,j)-\overline{s(i,j')}$.
+      \medskip
+
+      \textbf{Robust:} tripling the control pool moves $\bar s^{*}$ by only
+      $0.0004$; the result is not driven by a few hub edges.
       \medskip
 
       \textbf{Twist:} the trace \emph{weakens} for the most influential
       artists ($0.040\to0.028$ top Katz quintile) --- a status component of
       citation.
     \end{column}
-    \begin{column}{0.52\textwidth}
-      \begin{block}{Result}
-        $\bar s^{*}=\ks{0.0354}$, CI $[0.0347,0.0360]$, $70.1\%$ positive,
-        $p<10^{-15}$ $\Rightarrow$ the similarity data \textbf{do support} the
-        reported network. \emph{Style} characteristics (acousticness, valence,
-        energy, danceability; excess $\approx0.15$) are an order of magnitude
-        more contagious than \emph{structural} ones ($\approx0.03$); only
-        danceability and valence also track \emph{directionally}.
-      \end{block}
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{dose_response_excess.pdf}
     \end{column}
   \end{columns}
-  \begin{center}
-    \includegraphics[width=0.80\textwidth,height=0.33\textheight,keepaspectratio]{dose_response_excess.pdf}
-  \end{center}
+  \medskip
+  \begin{block}{Result}
+    $\bar s^{*}=\ks{0.0354}$, CI $[0.0347,0.0360]$, $70.1\%$ positive,
+    $p<10^{-15}$ $\Rightarrow$ the similarity data \textbf{do support} the
+    reported network. \emph{Style} characteristics (acousticness, valence,
+    energy, danceability; excess $\approx0.15$) are an order of magnitude more
+    contagious than \emph{structural} ones ($\approx0.03$); only danceability
+    and valence also track \emph{directionally}.
+  \end{block}
 \end{frame}
 
 % ============================== 7. Q5 ========================================
 \begin{frame}{Q5: What counts as a musical revolution? Only the 1970s fires both channels}
   \footnotesize
-  \begin{columns}[T]
+  \begin{columns}[c]
     \begin{column}{0.50\textwidth}
       \textbf{Dual channel:}
       \begin{itemize}
